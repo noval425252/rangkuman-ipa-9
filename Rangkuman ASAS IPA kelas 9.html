@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman ASAS IPA Kelas 9</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent: #0ea5e9;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Blue Header / Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 0 24px;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 68px;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .brand {
+            font-size: 1.18rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Tactile Button Press Animation */
+        .btn-anim {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-anim:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-anim:active {
+            transform: scale(0.91) translateY(2px);
+        }
+
+        /* Ripple effect on click */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: scale(0);
+            animation: rippleAnim 0.55s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            border-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-btn.add-mapel {
+            background: rgba(14, 165, 233, 0.35);
+            border-style: dashed;
+        }
+
+        /* Views / Pages */
+        .page-section {
+            display: none;
+            animation: fadeSlideIn 0.35s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HOME PAGE - Blue only on top hero area */
+        .home-hero-top {
+            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 65%, var(--bg-body) 100%);
+            padding: 64px 20px 44px;
+            text-align: center;
+            border-bottom: 1px solid #e0f2fe;
+        }
+
+        .home-pill {
+            display: inline-block;
+            background: #bfdbfe;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .home-title {
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .home-subtitle {
+            max-width: 580px;
+            margin: 0 auto 36px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .cta-center-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .btn-main-start {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-main-start:hover {
+            box-shadow: 0 14px 30px rgba(29, 78, 216, 0.45);
+        }
+
+        .btn-qr-trigger {
+            background: white;
+            color: var(--primary);
+            border: 1.5px solid #bfdbfe;
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .home-cards {
+            max-width: 1000px;
+            margin: 28px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .info-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-size: 1.08rem;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* MATERI PAGE */
+        .container {
+            max-width: 1100px;
+            margin: 28px auto 60px;
+            padding: 0 20px;
+        }
+
+        .materi-header {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--primary);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .materi-header h1 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .materi-header p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .search-box {
+            padding: 10px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            width: 280px;
+            max-width: 100%;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        thead {
+            background: var(--primary);
+            color: white;
+        }
+
+        th {
+            padding: 14px 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        th:first-child {
+            width: 65px;
+            text-align: center;
+        }
+
+        th:last-child {
+            width: 150px;
+            text-align: center;
+        }
+
+        td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            font-size: 0.94rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background-color: #eff6ff;
+        }
+
+        td:first-child {
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        td:last-child {
+            text-align: center;
+        }
+
+        .soal-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .topic-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .materi-list {
+            padding-left: 18px;
+            color: #1e293b;
+        }
+
+        .materi-list li {
+            margin-bottom: 6px;
+        }
+
+        .formula-box {
+            background: #f1f5f9;
+            border-left: 3px solid var(--primary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            display: inline-block;
+        }
+
+        /* Modal for QR Code & Tambah Materi */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 18px;
+            max-width: 440px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-box h2 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .qr-frame {
+            background: #f8fafc;
+            border: 2px dashed #93c5fd;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 10px auto;
+            display: inline-block;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+        }
+
+        .modal-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .btn-close-modal {
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .btn-save-modal {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .custom-subject-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        @media (max-width: 640px) {
+            .home-title { font-size: 1.75rem; }
+            .btn-main-start { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span>📚 Rangkuman ASAS IPA Kelas 9</span>
+                <span class="brand-badge">SMP</span>
+            </div>
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-btn btn-anim active" onclick="switchTab('home', this)">🏠 Home</button>
+                <button class="nav-btn btn-anim" onclick="switchTab('ipa', this)">🔬 Rangkuman ASAS IPA Kelas 9</button>
+                <button class="nav-btn add-mapel btn-anim" onclick="openAddModal()">➕ Tambah Materi Lain</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE 1: HOME (Tampilan awal saat masuk) -->
+    <main id="page-home" class="page-section active">
+        <section class="home-hero-top">
+            <div class="home-pill">✨ PORTAL BELAJAR PERSIAPAN ASAS</div>
+            <h1 class="home-title">Rangkuman ASAS IPA Kelas 9</h1>
+            <p class="home-subtitle">
+                Kumpulan materi lengkap, ringkas, dan terstruktur sesuai kisi-kisi soal nomor 1 sampai 43. Pencet tombol di bawah ini untuk langsung mulai belajar!
+            </p>
+            
+            <div class="cta-center-box">
+                <button class="btn-main-start btn-anim" onclick="goToMateriIPA()">
+                    <span>🚀 Masuk ke Materi IPA</span>
+                </button>
+                <button class="btn-qr-trigger btn-anim" onclick="openQrModal()">
+                    <span>📱 Scan QR untuk Masuk</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="home-cards">
+            <div class="info-card">
+                <h3>📋 Terstruktur Per Bab</h3>
+                <p>Materi sudah dikelompokkan berdasarkan topik yang sama lengkap dengan keterangan nomor soalnya (Soal 1 – 43).</p>
+            </div>
+            <div class="info-card">
+                <h3>➕ Bisa Tambah Materi Lain</h3>
+                <p>Pencet tombol <b>"+ Tambah Materi Lain"</b> di bagian atas untuk membuat tab mata pelajaran baru sesuai kebutuhan belajarmu.</p>
+            </div>
+            <div class="info-card">
+                <h3>📱 Akses Cepat via Scan QR</h3>
+                <p>Buka menu <b>"Scan QR untuk Masuk"</b> jika ingin memindai QR Code dari HP lain atau membagikan link web ini ke teman.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE 2: MATERI IPA -->
+    <section id="page-ipa" class="page-section">
+        <div class="container">
+            <div class="materi-header">
+                <div>
+                    <h1>Rangkuman ASAS IPA Kelas 9</h1>
+                    <p>Mencakup Sistem Koordinasi, Zat Adiktif, Reproduksi, Pewarisan Sifat, & Bioteknologi</p>
+                </div>
+                <input type="text" id="searchInput" class="search-box" placeholder="🔍 Cari materi atau nomor soal..." onkeyup="filterTable()">
+            </div>
+
+            <div class="table-wrapper">
+                <table id="materiTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Materi & Penjelasan Inti</th>
+                            <th>Nomor Soal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <span class="topic-title">Sel Saraf (Neuron) & Bagian-Bagiannya</span>
+                                <ul class="materi-list">
+                                    <li><b>Dendrit (1):</b> Serabut pendek bercabang yang berfungsi menerima dan menghantarkan impuls dari reseptor menuju badan sel.</li>
+                                    <li><b>Badan Sel (2):</b> Mengandung inti sel (nukleus), berfungsi menerima impuls dari dendrit dan meneruskannya ke akson.</li>
+                                    <li><b>Selubung Mielin (3):</b> Lapisan lemak pelindung akson yang berfungsi melindungi akson dan mempercepat jalannya impuls saraf.</li>
+                                    <li><b>Akson / Neurit (4):</b> Serabut panjang yang berfungsi menghantarkan impuls menjauhi badan sel menuju sel saraf lain atau efektor.</li>
+                                    <li><b>Nodus Ranvier (5):</b> Bagian akson yang tidak terbungkus mielin, berfungsi mempercepat loncatan impuls saraf.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 1</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <span class="topic-title">Jalur Impuls Gerak Sadar dan Gerak Refleks</span>
+                                <ul class="materi-list">
+                                    <li><b>Gerak Sadar:</b> Reseptor (Indra) &rarr; Saraf Sensorik &rarr; <b>Otak</b> &rarr; Saraf Motorik &rarr; Efektor (Otot/Kelenjar).</li>
+                                    <li><b>Gerak Refleks:</b> Reseptor (Indra) &rarr; Saraf Sensorik &rarr; <b>Sumsum Tulang Belakang</b> &rarr; Saraf Motorik &rarr; Efektor.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 2</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <span class="topic-title">Bagian-Bagian Otak dan Fungsinya</span>
+                                <ul class="materi-list">
+                                    <li><b>Otak Besar (Cerebrum):</b> Pusat pengendali gerak sadar, kecerdasan, ingatan, berpikir, dan kesadaran.</li>
+                                    <li><b>Otak Kecil (Cerebellum):</b> Pusat keseimbangan tubuh dan koordinasi gerak otot.</li>
+                                    <li><b>Sumsum Lanjutan (Medulla Oblongata):</b> Mengatur denyut jantung, pernapasan, tekanan darah, dan gerak refleks fisiologis (batuk/bersin).</li>
+                                    <li><b>Hipotalamus:</b> Mengatur suhu tubuh, rasa lapar, haus, dan keseimbangan cairan.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 3</span></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>
+                                <span class="topic-title">Alat Indra: Penglihatan (Mata) & Pendengaran (Telinga)</span>
+                                <ul class="materi-list">
+                                    <li><b>Kornea (Soal 4):</b> Bagian mata paling depan yang bening/transparan, berfungsi sebagai tempat masuknya cahaya pertama kali sekaligus membiaskan cahaya.</li>
+                                    <li><b>Urutan Jalan Getaran Suara (Soal 5):</b> Daun telinga &rarr; Saluran telinga &rarr; Gendang telinga (membran timpani) &rarr; Tulang pendengaran (martil, landasan, sanggurdi) &rarr; Rumah siput (koklea) &rarr; Saraf pendengaran &rarr; Otak.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 4 – 5</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>
+                                <span class="topic-title">Sistem Hormon (Endokrin) & Homeostasis Tubuh</span>
+                                <ul class="materi-list">
+                                    <li><b>Kelenjar Hipofisis (1):</b> Menghasilkan <i>Growth Hormone</i> (GH) untuk pertumbuhan; gangguan kelebihan menyebabkan <i>gigantisme</i>, kekurangan menyebabkan <i>kretinisme</i> (kerdil).</li>
+                                    <li><b>Kelenjar Tiroid (2):</b> Menghasilkan hormon <i>tiroksin</i> (metabolisme); gangguan: <i>penyakit gondok</i> (kekurangan yodium).</li>
+                                    <li><b>Kelenjar Adrenal (5):</b> Menghasilkan hormon <i>adrenalin</i> (memacu denyut jantung dan mengubah glikogen menjadi glukosa).</li>
+                                    <li><b>Kelenjar Pankreas (6 & Soal 9):</b> Menghasilkan hormon <i>insulin</i> (menurunkan gula darah) dan <i>glukagon</i> (mengubah glikogen menjadi glukosa untuk menaikkan gula darah). Gangguan: <i>Diabetes melitus</i>.</li>
+                                    <li><b>Kelenjar Kelamin (7 & 8):</b> Ovarium (estrogen & progesteron) dan Testis (testosteron).</li>
+                                    <li><b>Homeostasis Suhu (Soal 7):</b> Pengeluaran keringat dilakukan oleh <b>kelenjar keringat (sudorifera)</b> di kulit untuk menurunkan suhu tubuh.</li>
+                                    <li><b>Homeostasis Air / Dehidrasi (Soal 8):</b> Hipofisis melepaskan hormon <b>ADH (Antidiuretic Hormone)</b> agar ginjal menyerap kembali air sehingga urine sedikit dan pekat.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 6 – 9</span></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>
+                                <span class="topic-title">Zat Adiktif: Kafein dan Alkohol</span>
+                                <ul class="materi-list">
+                                    <li><b>Hitungan Kafein (Soal 10):</b> 2 cangkir kopi (2 &times; 125 mg = 250 mg) + 2 kaleng minuman berenergi (2 &times; 100 mg = 200 mg) = <b>450 mg</b>. Karena batas aman 400 mg, sisa kuota adalah <b>0 mg</b> (sudah melebihi batas aman sebanyak 50 mg).</li>
+                                    <li><b>Mekanisme Kerja Kafein (Soal 11):</b> Bekerja sebagai stimulan dengan <b>menghambat reseptor adenosin</b> (neurotransmiter pemicu kantuk) di otak sehingga tubuh tetap terjaga.</li>
+                                    <li><b>Gejala Overdosis Kafein &gt; 600 mg (Soal 12):</b> <b>Takikardia</b> (detak jantung sangat cepat/berdebar), gemetar (tremor), gelisah, insomnia, dan gangguan pencernaan.</li>
+                                    <li><b>Kadar Alkohol Murni (Soal 13):</b>
+                                        <br>&bull; Bir: 8% &times; 800 mL = <b>64 mL</b> (Paling banyak)
+                                        <br>&bull; Anggur: 10% &times; 450 mL = 45 mL
+                                        <br>&bull; Wiski: 30% &times; 120 mL = 36 mL
+                                    </li>
+                                    <li><b>Dampak Alkohol (Soal 14):</b> Jangka pendek: koordinasi gerak menurun, bicara cadel, hilang kesadaran. Jangka panjang: kerusakan hati (sirosis), gangguan saraf/otak, dan ketergantungan.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 10 – 14</span></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>
+                                <span class="topic-title">Sistem Reproduksi Manusia, Menstruasi, & Kontrasepsi</span>
+                                <ul class="materi-list">
+                                    <li><b>Organ Reproduksi Wanita (Soal 15):</b> Ovarium (menghasilkan ovum & hormon), Tuba fallopi/oviduk (tempat fertilisasi), Rahim/uterus (tempat tumbuh janin), Endometrium (dinding rahim), Serviks (leher rahim), Vagina (jalan lahir).</li>
+                                    <li><b>Organ Reproduksi Pria (Soal 16):</b> Testis (penghasil sperma & testosteron), Epididimis (pematangan sperma), Vas deferens (saluran sperma), Vesikula seminalis & Prostat (penghasil cairan semen), Uretra (saluran keluar sperma & urine).</li>
+                                    <li><b>Urutan Spermatogenesis (Soal 17):</b> Spermatogonium (2n) &rarr; Spermatosit primer (2n) &rarr; Spermatosit sekunder (n) &rarr; Spermatid (n) &rarr; Spermatozoa/sperma (n).</li>
+                                    <li><b>Perhitungan Siklus Haid (Soal 18):</b> Haid pertama 15 Oktober, siklus 28 hari.
+                                        <br>&bull; Tanggal Ovulasi = 15 Okt + 14 hari = <b>29 Oktober</b>.
+                                        <br>&bull; Tanggal Haid Berikutnya = 15 Okt + 28 hari = <b>12 November</b>.
+                                    </li>
+                                    <li><b>Fase Menstruasi (Soal 19):</b> (1) Fase Menstruasi (hari 1–5: peluruhan endometrium), (2) Fase Proliferasi/Pra-ovulasi (hari 6–13: penebalan dinding rahim oleh estrogen), (3) Fase Ovulasi (hari ke-14: pelepasan ovum oleh lonjakan LH), (4) Fase Sekretori/Pasca-ovulasi (hari 15–28: progesteron mempertahankan dinding rahim).</li>
+                                    <li><b>Kontrasepsi Permanen (Soal 20):</b> <b>Tubektomi</b> (pengikatan/pemotongan tuba fallopi pada wanita) dan <b>Vasektomi</b> (pengikatan/pemotongan vas deferens pada pria).</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 15 – 20</span></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>
+                                <span class="topic-title">Materi Genetik: Kromosom, DNA, RNA, & Sintesis Protein</span>
+                                <ul class="materi-list">
+                                    <li><b>Tipe Kromosom (Soal 21):</b> Berdasarkan letak sentromer di ujung kromosom (lengan hanya satu), gambar menunjukkan tipe <b>Telosentrik</b>.</li>
+                                    <li><b>Perbedaan DNA dan RNA (Soal 22):</b> DNA beruntai ganda (<i>double helix</i>), gula deoksiribosa, basa nitrogen A-T dan G-C, letak di inti sel. RNA beruntai tunggal, gula ribosa, basa nitrogen A-U dan G-C, letak di inti sel dan sitoplasma/ribosom.</li>
+                                    <li><b>Jenis Kromosom (Soal 23–24):</b> Kromosom penentu jenis kelamin disebut <b>Gonosom</b> (X dan Y). Kromosom tubuh disebut <b>Autosom</b>.</li>
+                                    <li><b>Proses Sintesis Protein (Soal 25):</b>
+                                        <br>1) <b>Transkripsi (di inti sel):</b> DNA mencetak mRNA (duta) sesuai urutan basa nitrogen, lalu mRNA keluar menuju ribosom.
+                                        <br>2) <b>Translasi (di ribosom):</b> Ribosom menerjemahkan kodon pada mRNA dibantu tRNA yang membawa asam amino hingga terbentuk rantai polipeptida/protein.
+                                    </li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 21 – 25</span></td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>
+                                <span class="topic-title">Pewarisan Sifat (Monohibrid, Intermediet, Dihibrid, Golongan Darah)</span>
+                                <ul class="materi-list">
+                                    <li><b>Monohibrid Dominan Penuh (Soal 26–29):</b> Mangga Tinggi (TT) &times; Pendek (tt).
+                                        <br>&bull; Alel TT = homozigot dominan; Alel tt = homozigot resesif.
+                                        <br>&bull; Genotipe F1 = <b>Tt</b> (batang tinggi heterozigot).
+                                        <br>&bull; F2 (Tt &times; Tt) = 1 TT : 2 Tt : 1 tt &rarr; Persentase batang tinggi = 3/4 &times; 100% = <b>75%</b>.
+                                    </li>
+                                    <li><b>Monohibrid Intermediet (Soal 30–34):</b> Kelinci Hitam (HH) &times; Putih (hh).
+                                        <br>&bull; Pola pewarisan = <b>Intermediet</b> (dominansi tidak penuh); Genotipe kelinci abu-abu = <b>Hh</b>.
+                                        <br>&bull; Perbandingan F2 (Hitam : Abu-abu : Putih) = <b>1 : 2 : 1</b>.
+                                        <br>&bull; Jika total F2 = 480 ekor: Heterozigot (Hh) = 2/4 &times; 480 = <b>240 ekor</b>; Homozigot (HH + hh) = 2/4 &times; 480 = <b>240 ekor</b>.
+                                    </li>
+                                    <li><b>Dihibrid (Soal 35–37):</b> Jeruk Hijau Manis (kkMM) &times; Kuning Asam (KKmm) &rarr; F1 (KkMm).
+                                        <br>&bull; Macam gamet F1 (KkMm) = 4 macam: <b>KM, Km, kM, km</b>.
+                                        <br>&bull; Jika F2 = 720 tanaman (rasio 9 : 3 : 3 : 1): Genotipe KKMM = 1/16 &times; 720 = <b>45 tanaman</b>. Persentase fenotipe hijau manis (kkM_) = 3/16 &times; 100% = <b>18,75%</b>.
+                                    </li>
+                                    <li><b>Pewarisan Golongan Darah (Soal 38):</b> Ayah AB (I<sup>A</sup>I<sup>B</sup>) &times; Ibu O (I<sup>O</sup>I<sup>O</sup>) &rarr; Anak: 50% I<sup>A</sup>I<sup>O</sup> (Gol. A) dan 50% I<sup>B</sup>I<sup>O</sup> (Gol. B). Peluang anak golongan darah A = <b>50% (atau 1/2)</b>.</li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 26 – 38</span></td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>
+                                <span class="topic-title">Bioteknologi Konvensional & Modern</span>
+                                <ul class="materi-list">
+                                    <li><b>5 Produk Bioteknologi Menggunakan Jamur (Soal 39):</b>
+                                        <br>1) Tempe (<i>Rhizopus oligosporus</i>), 2) Roti & Tapai (<i>Saccharomyces cerevisiae</i>), 3) Kecap (<i>Aspergillus wentii</i>), 4) Oncom (<i>Neurospora sitophila</i>), 5) Keju biru (<i>Penicillium roqueforti</i>).
+                                    </li>
+                                    <li><b>5 Produk Bioteknologi Menggunakan Bakteri (Soal 40):</b>
+                                        <br>1) Yoghurt (<i>Lactobacillus bulgaricus</i>), 2) Nata de coco (<i>Acetobacter xylinum</i>), 3) Keju (<i>Lactobacillus lactis</i>), 4) Mentega (<i>Streptococcus lactis</i>), 5) Asinan/Terasi (<i>Lactobacillus plantarum</i>).
+                                    </li>
+                                    <li><b>Pembuatan Antibiotik (Soal 41):</b> Jamur <i>Penicillium notatum</i> / <i>Penicillium chrysogenum</i> (penisilin).</li>
+                                    <li><b>Pembuatan Biogas (Soal 42):</b> Bakteri metanogen (<i>Methanobacterium</i>) yang menguraikan limbah organik menjadi gas metana (CH<sub>4</sub>).</li>
+                                    <li><b>Persamaan Reaksi Fermentasi Alkohol pada Roti (Soal 43):</b>
+                                        <div class="formula-box">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (Glukosa) &rarr; <i>(ragi / zimase)</i> &rarr; 2C<sub>2</sub>H<sub>5</sub>OH (Etanol) + 2CO<sub>2</sub> (Karbon dioksida) + Energi</div>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td><span class="soal-badge">Soal 39 – 43</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- DYNAMIC CUSTOM SUBJECT PAGES CONTAINER -->
+    <div id="customPagesContainer"></div>
+
+    <!-- MODAL QR CODE SCANNER -->
+    <div id="qrModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'qrModal')">
+        <div class="modal-box">
+            <h2>📱 Scan QR Untuk Masuk</h2>
+            <p>Arahkan kamera HP ke QR Code di bawah ini untuk langsung masuk ke halaman belajar.</p>
+            <div class="qr-frame">
+                <div id="qrcodeCanvas"></div>
+            </div>
+            <div style="margin-top: 8px;">
+                <input type="text" id="qrUrlInput" class="modal-input" placeholder="Tempel link web jika sudah di-upload online..." oninput="updateQrCode()">
+            </div>
+            <button class="btn-close-modal btn-anim" onclick="closeModal('qrModal')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- MODAL TAMBAH MATERI LAIN -->
+    <div id="addModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addModal')">
+        <div class="modal-box">
+            <h2>➕ Tambah Tab Materi Baru</h2>
+            <p>Buat tab baru di bagian atas untuk catatan mata pelajaran lain.</p>
+            <input type="text" id="newSubjectName" class="modal-input" placeholder="Nama Mapel (contoh: ASAS Matematika)">
+            <textarea id="newSubjectContent" class="modal-textarea" placeholder="Tulis ringkasan materi atau rumus penting di sini..."></textarea>
+            <div>
+                <button class="btn-save-modal btn-anim" onclick="saveNewSubject()">Simpan & Buat Tab</button>
+                <button class="btn-close-modal btn-anim" onclick="closeModal('addModal')">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ripple click effect on all .btn-anim elements
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-anim');
+            if (!btn) return;
+            const circle = document.createElement('span');
+            const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+            const radius = diameter / 2;
+            const rect = btn.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${e.clientX - rect.left - radius}px`;
+            circle.style.top = `${e.clientY - rect.top - radius}px`;
+            circle.classList.add('ripple');
+            const oldRipple = btn.querySelector('.ripple');
+            if (oldRipple) oldRipple.remove();
+            btn.appendChild(circle);
+        });
+
+        // Tab Switching Logic
+        function switchTab(pageId, btnElement) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) targetPage.classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToMateriIPA() {
+            const ipaBtn = document.querySelectorAll('.nav-btn')[1];
+            switchTab('ipa', ipaBtn);
+        }
+
+        // Table Search Filter
+        function filterTable() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const rows = document.querySelectorAll("#materiTable tbody tr");
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? "" : "none";
+            });
+        }
+
+        // Modals
+        function openQrModal() {
+            const urlInput = document.getElementById('qrUrlInput');
+            if (!urlInput.value) {
+                urlInput.value = window.location.href;
+            }
+            updateQrCode();
+            document.getElementById('qrModal').classList.add('open');
+        }
+
+        function openAddModal() {
+            document.getElementById('addModal').classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function closeModalOnBg(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        function updateQrCode() {
+            const text = document.getElementById('qrUrlInput').value || window.location.href;
+            const container = document.getElementById('qrcodeCanvas');
+            const encoded = encodeURIComponent(text);
+            container.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encoded}" alt="QR Code Masuk Web" style="width:180px;height:180px;border-radius:8px;display:block;" onerror="this.outerHTML='<div style=\'padding:20px;color:#1e3a8a;font-weight:bold;\'>QR Siap!<br><small>Unggah file HTML ini ke hosting gratis seperti Tiiny.host lalu tempel link-nya di kolom bawah.</small></div>'">`;
+        }
+
+        // Add Custom Subject Tab (saved in localStorage so it persists!)
+        let customSubjects = JSON.parse(localStorage.getItem('asas_custom_subjects') || '[]');
+
+        function renderSavedSubjects() {
+            customSubjects.forEach((subj, idx) => {
+                createSubjectDOM(subj.id, subj.name, subj.content, false);
+            });
+        }
+
+        function createSubjectDOM(id, name, content, switchNow) {
+            const navTabs = document.getElementById('navTabs');
+            const addBtn = navTabs.querySelector('.add-mapel');
+            const newBtn = document.createElement('button');
+            newBtn.className = 'nav-btn btn-anim';
+            newBtn.innerHTML = '📘 ' + escapeHtml(name);
+            newBtn.onclick = function() { switchTab(id, newBtn); };
+            navTabs.insertBefore(newBtn, addBtn);
+
+            const container = document.getElementById('customPagesContainer');
+            const section = document.createElement('section');
+            section.id = 'page-' + id;
+            section.className = 'page-section';
+            section.innerHTML = `
+                <div class="container">
+                    <div class="materi-header">
+                        <div>
+                            <h1>${escapeHtml(name)}</h1>
+                            <p>Catatan materi tambahan buatan sendiri</p>
+                        </div>
+                        <button class="btn-close-modal btn-anim" style="margin-top:0;background:#fee2e2;color:#b91c1c;" onclick="deleteSubject('${id}')">🗑️ Hapus Tab</button>
+                    </div>
+                    <div class="custom-subject-card">
+                        <p style="white-space: pre-line; font-size: 1rem; color: #1e293b;">${escapeHtml(content || 'Belum ada catatan materi yang ditulis.')}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(section);
+
+            if (switchNow) {
+                switchTab(id, newBtn);
+            }
+        }
+
+        function saveNewSubject() {
+            const name = document.getElementById('newSubjectName').value.trim();
+            const content = document.getElementById('newSubjectContent').value.trim();
+            if (!name) {
+                alert("Isi nama mata pelajarannya dulu ya!");
+                return;
+            }
+            const id = 'custom-' + Date.now();
+            customSubjects.push({ id, name, content });
+            localStorage.setItem('asas_custom_subjects', JSON.stringify(customSubjects));
+
+            createSubjectDOM(id, name, content, true);
+
+            document.getElementById('newSubjectName').value = '';
+            document.getElementById('newSubjectContent').value = '';
+            closeModal('addModal');
+        }
+
+        function deleteSubject(id) {
+            customSubjects = customSubjects.filter(s => s.id !== id);
+            localStorage.setItem('asas_custom_subjects', JSON.stringify(customSubjects));
+            location.reload();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+            });
+        }
+
+        renderSavedSubjects();
+    </script>
+</body>
+</html>
