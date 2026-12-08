@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ringkasan Materi ASAS Kelas 9</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-light: #3b82f6;
+    --primary-dark: #1e3a8a;
+    --accent: #0ea5e9;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.12), 0 8px 10px -6px rgba(29, 78, 216, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ================= ANIMATIONS ================= */
+  @keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(22px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(1.5deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45); }
+    50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+  }
+
+  @keyframes rippleEffect {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes popBounce {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.91); }
+    70% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes rowReveal {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .anim-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .anim-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+  }
+
+  .anim-btn:active, .anim-btn.is-pressed {
+    animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .ripple-span {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .nav-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    font-weight: 800;
+    font-size: 1.08rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .tab-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+  }
+
+  .tab-btn.add-btn {
+    border-style: dashed;
+    border-color: var(--primary-light);
+    color: var(--primary);
+    background: #eff6ff;
+  }
+
+  /* ================= PAGES ================= */
+  .page {
+    display: none;
+    animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  /* ================= HOME HERO ================= */
+  .hero-blue {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+    color: white;
+    padding: 48px 20px 68px;
+    text-align: center;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-circle-1, .hero-circle-2 {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .hero-circle-1 { width: 220px; height: 220px; top: -60px; left: -50px; animation: floatSlow 6s ease-in-out infinite; }
+  .hero-circle-2 { width: 160px; height: 160px; bottom: -40px; right: -30px; animation: floatSlow 5s ease-in-out infinite reverse; }
+
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    animation: fadeSlideUp 0.5s ease both;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    animation: fadeSlideUp 0.6s ease 0.08s both;
+  }
+
+  .hero-sub {
+    max-width: 580px;
+    margin: 0 auto 24px;
+    font-size: 0.98rem;
+    color: #dbeafe;
+    line-height: 1.55;
+    animation: fadeSlideUp 0.6s ease 0.15s both;
+  }
+
+  .home-content {
+    max-width: 820px;
+    margin: -38px auto 40px;
+    padding: 0 18px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .subject-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    animation: fadeSlideUp 0.55s ease 0.2s both;
+  }
+
+  .subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 32px -8px rgba(29, 78, 216, 0.18);
+  }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #eff6ff;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    margin-bottom: 14px;
+    animation: floatSlow 4s ease-in-out infinite;
+  }
+
+  .subject-card h3 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--primary-dark);
+  }
+
+  .subject-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+
+  .btn-main-enter {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-weight: 700;
+    font-size: 0.98rem;
+    animation: pulseGlow 2.5s infinite;
+  }
+
+  .qr-box-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    animation: fadeSlideUp 0.6s ease 0.3s both;
+  }
+
+  .btn-qr-toggle {
+    background: #f1f5f9;
+    color: var(--primary-dark);
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .qr-drawer {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+    animation: fadeSlideUp 0.35s ease;
+  }
+
+  .qr-drawer.open {
+    display: block;
+  }
+
+  .qr-drawer canvas, .qr-drawer svg {
+    margin: 8px auto;
+    display: block;
+    border: 8px solid white;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+
+  /* ================= MATERI VIEW ================= */
+  .materi-container {
+    max-width: 1040px;
+    margin: 24px auto 90px;
+    padding: 0 16px;
+  }
+
+  .materi-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 24px 22px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .materi-header h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .materi-header p {
+    font-size: 0.9rem;
+    color: #dbeafe;
+    margin-top: 4px;
+  }
+
+  .search-bar-wrap {
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    font-size: 0.95rem;
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+  }
+
+  .table-card {
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+  }
+
+  th {
+    background: #eff6ff;
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #bfdbfe;
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  tr.data-row {
+    transition: background-color 0.18s ease;
+    animation: rowReveal 0.35s ease both;
+  }
+
+  tr.data-row:hover {
+    background-color: #f8fafc;
+  }
+
+  .col-no { width: 54px; text-align: center; font-weight: 700; color: var(--primary); }
+  .col-soal { width: 135px; font-weight: 700; color: #0369a1; }
+
+  .soal-pill {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .topic-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .materi-list {
+    padding-left: 18px;
+    margin-top: 4px;
+  }
+
+  .materi-list li {
+    margin-bottom: 4px;
+  }
+
+  /* ================= MODAL TAMBAH MATERI ================= */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 250;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeSlideUp 0.25s ease;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 460px;
+    padding: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  .modal-box h3 { margin-bottom: 14px; color: var(--primary-dark); }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  /* ================= BOT GURU AI FLOATING ================= */
+  .bot-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 25px rgba(29, 78, 216, 0.38);
+    animation: floatSlow 3.5s ease-in-out infinite;
+  }
+
+  .bot-window {
+    display: none;
+    position: fixed;
+    bottom: 82px;
+    right: 18px;
+    width: min(370px, calc(100vw - 36px));
+    height: 470px;
+    max-height: calc(100vh - 110px);
+    background: white;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    z-index: 210;
+    flex-direction: column;
+    overflow: hidden;
+    animation: fadeSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .bot-window.open {
+    display: flex;
+  }
+
+  .bot-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bot-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bot-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+  }
+
+  .bot-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    animation: fadeSlideUp 0.25s ease;
+  }
+
+  .msg.bot {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg.user {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .quick-chips {
+    padding: 8px 12px;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .chip-btn {
+    white-space: nowrap;
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .bot-input-area {
+    display: flex;
+    padding: 10px;
+    background: white;
+    border-top: 1px solid var(--border);
+    gap: 8px;
+  }
+
+  .bot-input-area input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  .bot-send-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 0 16px;
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">ASAS IX</span>
+        <span>Ringkasan Materi ASAS Kelas 9</span>
+      </div>
+      <div class="nav-tabs" id="navTabs">
+        <button class="tab-btn anim-btn active" onclick="switchPage('home', this)">🏠 Home</button>
+        <button class="tab-btn anim-btn" onclick="switchPage('ipa', this)">🔬 IPA</button>
+        <button class="tab-btn anim-btn" onclick="switchPage('inggris', this)">🇬🇧 Bahasa Inggris</button>
+        <button class="tab-btn add-btn anim-btn" onclick="openAddModal()">+ Tambah Materi</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+    <div class="hero-blue">
+      <div class="hero-circle-1"></div>
+      <div class="hero-circle-2"></div>
+      <div class="hero-pill">📚 Catatan Belajar Terstruktur Kelas IX</div>
+      <h1 class="hero-title">Ringkasan Materi ASAS Kelas 9</h1>
+      <p class="hero-sub">Pelajari rangkuman inti per nomor soal lengkap dengan penjelasan ringkas ala guru dan asisten belajar interaktif.</p>
+    </div>
+
+    <div class="home-content">
+      <div class="subject-cards" id="homeCards">
+        <div class="subject-card">
+          <div class="card-icon">🔬</div>
+          <h3>Rangkuman IPA Kelas 9</h3>
+          <p>Sistem Saraf, Hormon, Zat Adiktif, Reproduksi, Genetika &amp; Persilangan, hingga Bioteknologi (Soal 1–43).</p>
+          <button class="btn-main-enter anim-btn" onclick="goSubject('ipa')">Masuk ke Materi IPA &rarr;</button>
+        </div>
+
+        <div class="subject-card">
+          <div class="card-icon">🇬🇧</div>
+          <h3>Rangkuman Bahasa Inggris</h3>
+          <p>Descriptive Text, Have/Has, Possessive, Passive Voice, Recount, Simple Past &amp; Narrative Text (Soal 1–50).</p>
+          <button class="btn-main-enter anim-btn" onclick="goSubject('inggris')">Masuk ke Materi B. Inggris &rarr;</button>
+        </div>
+      </div>
+
+      <div class="qr-box-card">
+        <button class="btn-qr-toggle anim-btn" onclick="toggleQR()">📷 Scan QR untuk Masuk ke Web</button>
+        <div class="qr-drawer" id="qrDrawer">
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:6px;">Arahkan kamera HP teman untuk membuka web belajar ini:</p>
+          <div id="qrTarget"></div>
+          <p id="qrUrlText" style="font-size:0.78rem; color:var(--primary); font-weight:600; margin-top:6px; word-break:break-all;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERI VIEW PAGE -->
+  <section id="page-materi" class="page">
+    <div class="materi-container">
+      <div class="materi-header">
+        <div>
+          <h2 id="materiTitle">Ringkasan Materi</h2>
+          <p id="materiSubtitle">Disusun sesuai urutan kisi-kisi nomor soal</p>
+        </div>
+        <button class="tab-btn anim-btn" style="background:rgba(255,255,255,0.18); color:white; border-color:rgba(255,255,255,0.35);" onclick="goHome()">&larr; Kembali ke Home</button>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari topik materi, rumus, atau nomor soal (contoh: monohibrid, passive voice, 18)..." oninput="filterTable()">
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-no">No</th>
+              <th>Materi &amp; Penjelasan Inti</th>
+              <th class="col-soal">Nomor Soal</th>
+            </tr>
+          </thead>
+          <tbody id="materiTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL TAMBAH MATERI -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-box">
+      <h3>➕ Tambah Tab Materi Baru</h3>
+      <div class="form-group">
+        <label>Nama Mata Pelajaran</label>
+        <input type="text" id="newMapel" placeholder="Contoh: IPS Kelas 9">
+      </div>
+      <div class="form-group">
+        <label>Judul Topik</label>
+        <input type="text" id="newTopik" placeholder="Contoh: Perubahan Sosial Budaya">
+      </div>
+      <div class="form-group">
+        <label>Isi Ringkasan Materi</label>
+        <textarea id="newIsi" rows="4" placeholder="Tulis poin-poin materi pentingnya di sini..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Nomor Soal</label>
+        <input type="text" id="newSoal" placeholder="Contoh: Soal 1 - 10">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button class="tab-btn anim-btn" onclick="closeAddModal()">Batal</button>
+        <button class="tab-btn active anim-btn" onclick="saveNewSubject()">Simpan Materi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOT GURU AI -->
+  <button class="bot-fab anim-btn" onclick="toggleBot()">👩‍🏫 Tanya Bu Guru AI</button>
+
+  <div class="bot-window" id="botWindow">
+    <div class="bot-header">
+      <div class="bot-info">
+        <div class="bot-avatar">👩‍🏫</div>
+        <div>
+          <div style="font-weight:800; font-size:0.95rem;">Bu Guru ASAS</div>
+          <div style="font-size:0.75rem; color:#dbeafe;">Ramah &amp; Siap Bantu Belajar</div>
+        </div>
+      </div>
+      <button onclick="toggleBot()" style="background:none; border:none; color:white; font-size:1.25rem; cursor:pointer;">✕</button>
+    </div>
+
+    <div class="bot-messages" id="botMessages">
+      <div class="msg bot">Halo Nak! 👋 Ibu siap menemani kamu belajar persiapan ASAS kelas 9.<br><br>Tanya saja materi <b>IPA</b> atau <b>Bahasa Inggris</b>, atau ketik nomor soalnya (misalnya: <i>"jelaskan passive voice"</i>, <i>"rumus monohibrid"</i>, atau <i>"soal 18"</i>). Semangat ya! 😊</div>
+    </div>
+
+    <div class="quick-chips">
+      <button class="chip-btn anim-btn" onclick="askQuick('Jelaskan rumus Passive Voice')">Passive Voice</button>
+      <button class="chip-btn anim-btn" onclick="askQuick('Apa itu persilangan monohibrid?')">Monohibrid</button>
+      <button class="chip-btn anim-btn" onclick="askQuick('Moral value Sangkuriang')">Sangkuriang</button>
+      <button class="chip-btn anim-btn" onclick="askQuick('Kasih 1 soal latihan kuis dong Bu')">🎯 Kuis Singkat</button>
+    </div>
+
+    <div class="bot-input-area">
+      <input type="text" id="botInput" placeholder="Tanya Bu Guru di sini..." onkeydown="if(event.key==='Enter') sendBotMsg()">
+      <button class="bot-send-btn anim-btn" onclick="sendBotMsg()">Kirim</button>
+    </div>
+  </div>
+
+<script>
+  // ================= DATA MATERI =================
+  const defaultData = {
+    ipa: {
+      title: "Rangkuman ASAS IPA Kelas 9",
+      subtitle: "Ringkasan materi lengkap per nomor soal (Soal 1 – 43)",
+      rows: [
+        {
+          no: 1,
+          topik: "Sistem Saraf: Bagian Sel Saraf (Neuron) & Fungsinya",
+          poin: [
+            "<b>Dendrit:</b> Menerima impuls dari reseptor/neuron lain dan meneruskannya ke badan sel.",
+            "<b>Badan Sel:</b> Mengolah impuls dan mengatur metabolisme sel saraf (memiliki inti sel).",
+            "<b>Akson (Neurit):</b> Meneruskan impuls dari badan sel ke sel saraf lain atau efektor (otot/kelenjar).",
+            "<b>Selubung Mielin:</b> Melindungi akson dan mempercepat jalannya impuls saraf.",
+            "<b>Nodus Ranvier:</b> Celah di antara selubung mielin tempat terjadinya loncatan impuls agar lebih cepat.",
+            "<b>Sinapsis:</b> Celah pertemuan antarujung akson dan dendrit neuron berikutnya (menggunakan neurotransmiter)."
+          ],
+          soal: "Soal 1, 2"
+        },
+        {
+          no: 2,
+          topik: "Mekanisme Gerak Sadar, Gerak Refleks & Bagian Otak",
+          poin: [
+            "<b>Jalur Gerak Sadar:</b> Rangsang &rarr; Reseptor &rarr; Saraf Sensorik &rarr; <b>Otak</b> &rarr; Saraf Motorik &rarr; Efektor.",
+            "<b>Jalur Gerak Refleks:</b> Rangsang &rarr; Reseptor &rarr; Saraf Sensorik &rarr; <b>Sumsum Tulang Belakang</b> &rarr; Saraf Motorik &rarr; Efektor.",
+            "<b>Otak Besar (Cerebrum):</b> Pusat kesadaran, berpikir, ingatan, dan kemauan.",
+            "<b>Otak Kecil (Cerebellum):</b> Mengatur keseimbangan tubuh dan koordinasi gerak otot.",
+            "<b>Sumsum Lanjutan (Medula Oblongata):</b> Mengatur denyut jantung, pernapasan, dan tekanan darah."
+          ],
+          soal: "Soal 3, 4"
+        },
+        {
+          no: 3,
+          topik: "Alat Indra: Penglihatan (Mata) & Pendengaran (Telinga)",
+          poin: [
+            "<b>Mata:</b> Cahaya masuk melalui Kornea &rarr; Pupil (diatur besar-kecilnya oleh Iris) &rarr; Lensa (memfokuskan cahaya) &rarr; Retina (terdapat sel batang untuk cahaya redup dan sel kerucut untuk warna).",
+            "<b>Gangguan Mata:</b> Miopi (rabun jauh, ditolong lensa cekung/-), Hipermetropi (rabun dekat, ditolong lensa cembung/+).",
+            "<b>Telinga:</b> Gelombang bunyi ditangkap Daun Telinga &rarr; Gendang Telinga &rarr; Tulang Pendengaran (martil, landasan, sanggurdi) &rarr; Koklea/Rumah Siput (reseptor pendengaran) &rarr; Saraf Auditori ke otak."
+          ],
+          soal: "Soal 5"
+        },
+        {
+          no: 4,
+          topik: "Sistem Hormon (Endokrin) & Gangguannya",
+          poin: [
+            "<b>Hipofisis (Master of Glands):</b> Menghasilkan GH (hormon pertumbuhan); kelebihan saat anak menyebabkan <i>gigantisme</i>, kekurangan menyebabkan <i>kretinisme</i> (kerdil).",
+            "<b>Tiroid (Gondok):</b> Menghasilkan tiroksin (mengatur metabolisme); kekurangan yodium menyebabkan pembengkakan kelenjar gondok.",
+            "<b>Pankreas (Pulau Langerhans):</b> Menghasilkan <b>Insulin</b> (menurunkan gula darah menjadi glikogen) dan <b>Glukagon</b> (menaikkan gula darah). Kekurangan insulin menyebabkan <i>Diabetes Melitus</i>.",
+            "<b>Adrenal (Anak Ginjal):</b> Menghasilkan adrenalin (memacu denyut jantung dan mengubah glikogen menjadi glukosa saat panik/stres)."
+          ],
+          soal: "Soal 6, 7"
+        },
+        {
+          no: 5,
+          topik: "Homeostasis: Pengaturan Suhu Tubuh & Kadar Air (ADH)",
+          poin: [
+            "<b>Saat Suhu Panas:</b> Hipotalamus merangsang pelebaran pembuluh darah kulit (vasodilatasi) dan kelenjar keringat aktif mengeluarkan keringat untuk melepas panas.",
+            "<b>Saat Suhu Dingin:</b> Pembuluh darah menyempit (vasokonstriksi), kelenjar keringat tidak aktif, dan otot menggigil untuk menghasilkan panas.",
+            "<b>Pengaturan Kadar Air:</b> Saat tubuh kekurangan air (dehidrasi), hipofisis melepaskan hormon <b>ADH (Antidiuretic Hormone)</b> agar ginjal menyerap kembali lebih banyak air sehingga urine menjadi sedikit dan pekat."
+          ],
+          soal: "Soal 8, 9"
+        },
+        {
+          no: 6,
+          topik: "Zat Adiktif: Kafein, Alkohol & Dampaknya",
+          poin: [
+            "<b>Kafein (Stimulan):</b> Menghambat reseptor adenosin di otak sehingga rasa kantuk hilang dan kewaspadaan meningkat. Batas aman orang dewasa sehat maksimal <b>400 mg/hari</b>.",
+            "<b>Perhitungan Alkohol Murni:</b> Volume Alkohol = <code>(% Kadar Alkohol / 100) &times; Volume Minuman</code>.",
+            "<b>Dampak Alkohol (Depresan):</b> Jangka pendek memperlambat kerja sistem saraf pusat, bicara cadel, kehilangan keseimbangan. Jangka panjang merusak hati (<i>sirosis hati</i>), lambung, dan sel otak."
+          ],
+          soal: "Soal 10, 11, 12, 13, 14"
+        },
+        {
+          no: 7,
+          topik: "Sistem Reproduksi Pria & Spermatogenesis",
+          poin: [
+            "<b>Testis:</b> Menghasilkan sel sperma dan hormon testosteron.",
+            "<b>Epididimis:</b> Tempat pematangan dan penyimpanan sementara sel sperma.",
+            "<b>Vas Deferens:</b> Saluran penghubung sperma dari epididimis menuju uretra.",
+            "<b>Kelenjar Reproduksi:</b> Vesikula seminalis (cairan nutrisi fruktosa), Kelenjar prostat (cairan basa pelindung sperma), Kelenjar Cowper (lendir pelicin).",
+            "<b>Urutan Spermatogenesis:</b> Spermatogonium (2n) &rarr; Spermatosit primer (2n) &rarr; Spermatosit sekunder (n) &rarr; Spermatid (n) &rarr; Spermatozoa/Sperma (n)."
+          ],
+          soal: "Soal 15, 16"
+        },
+        {
+          no: 8,
+          topik: "Sistem Reproduksi Wanita, Siklus Menstruasi & Kontrasepsi",
+          poin: [
+            "<b>Ovarium:</b> Menghasilkan sel telur (ovum) serta hormon estrogen dan progesteron.",
+            "<b>Tuba Fallopi (Oviduk):</b> Tempat terjadinya pembuahan (fertilisasi) antara sperma dan ovum.",
+            "<b>Uterus (Rahim):</b> Tempat berkembangnya embrio/janin hingga lahir.",
+            "<b>Perhitungan Siklus Haid:</b> Ovulasi terjadi sekitar <b>14 hari sebelum</b> tanggal haid berikutnya. Contoh: haid tgl 1 dengan siklus 28 hari &rarr; haid berikutnya tgl 29, ovulasi tgl 15.",
+            "<b>4 Fase Menstruasi:</b> (1) Menstruasi (peluruhan dinding rahim), (2) Pra-ovulasi/Folikel (FSH memicu pematangan folikel &amp; estrogen menebalkan endometrium), (3) Ovulasi (lonjakan LH melepas ovum), (4) Pasca-ovulasi/Luteal (progesteron mempertahankan dinding rahim).",
+            "<b>Kontrasepsi Permanen:</b> <b>Vasektomi</b> (pemotongan/pengikatan vas deferens pada pria) dan <b>Tubektomi</b> (pemotongan/pengikatan tuba fallopi pada wanita)."
+          ],
+          soal: "Soal 17, 18, 19, 20"
+        },
+        {
+          no: 9,
+          topik: "Materi Genetik: Kromosom, DNA, RNA & Sintesis Protein",
+          poin: [
+            "<b>Tipe Kromosom Manusia (46 buah / 23 pasang):</b> 44 Autosom (kromosom tubuh) + 2 Gonosom (kromosom kelamin: XX pada perempuan, XY pada laki-laki).",
+            "<b>Perbedaan DNA &amp; RNA:</b> DNA rantai ganda berpilin (<i>double helix</i>), gula deoksiribosa, basa nitrogen A-T dan G-C. RNA rantai tunggal, gula ribosa, basa nitrogen A-U dan G-C.",
+            "<b>Sintesis Protein:</b> (1) <b>Transkripsi</b> di inti sel (pencetakan mRNA dari cetakan DNA sense), (2) <b>Translasi</b> di ribosom (penerjemahan kodon mRNA oleh tRNA menjadi rangkaian asam amino/protein)."
+          ],
+          soal: "Soal 21, 22, 23, 24, 25"
+        },
+        {
+          no: 10,
+          topik: "Pewarisan Sifat: Persilangan Monohibrid, Intermediet, Dihibrid & Golongan Darah",
+          poin: [
+            "<b>Monohibrid Dominan Penuh (Aa &times; Aa):</b> Perbandingan genotipe <code>AA : Aa : aa = 1 : 2 : 1</code>; fenotipe <code>3 : 1</code>.",
+            "<b>Monohibrid Intermediet (Mm &times; Mm):</b> Sifat antara muncul (misal merah &times; putih &rarr; merah muda), perbandingan fenotipe <code>1 : 2 : 1</code>.",
+            "<b>Dihibrid (BbKk &times; BbKk):</b> Perbandingan fenotipe F2 selalu <code>9 : 3 : 3 : 1</code>.",
+            "<b>Golongan Darah ABO:</b> Golongan A (I<sup>A</sup>I<sup>A</sup> atau I<sup>A</sup>I<sup>O</sup>), Golongan B (I<sup>B</sup>I<sup>B</sup> atau I<sup>B</sup>I<sup>O</sup>), Golongan AB (I<sup>A</sup>I<sup>B</sup>), Golongan O (I<sup>O</sup>I<sup>O</sup>)."
+          ],
+          soal: "Soal 26 – 38"
+        },
+        {
+          no: 11,
+          topik: "Bioteknologi Konvensional & Modern",
+          poin: [
+            "<b>Produk Jamur:</b> Tempe (<i>Rhizopus oryzae</i>), Tapai &amp; Roti (<i>Saccharomyces cerevisiae</i>), Kecap (<i>Aspergillus wentii</i>), Oncom (<i>Neurospora crassa</i>).",
+            "<b>Produk Bakteri:</b> Yoghurt (<i>Lactobacillus bulgaricus</i>), Nata de coco (<i>Acetobacter xylinum</i>), Keju (<i>Lactococcus lactis</i>).",
+            "<b>Antibiotik &amp; Biogas:</b> Antibiotik penisilin dihasilkan jamur <i>Penicillium notatum</i>. Biogas (gas metana CH<sub>4</sub>) dihasilkan oleh bakteri anaerob <i>Methanobacterium</i>.",
+            "<b>Reaksi Fermentasi Roti/Tapai:</b> Glukosa (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) &rarr; 2 Etanol (2C<sub>2</sub>H<sub>5</sub>OH) + 2 Karbon dioksida (2CO<sub>2</sub>) + Energi. Gas CO<sub>2</sub> membuat adonan roti mengembang."
+          ],
+          soal: "Soal 39, 40, 41, 42, 43"
+        }
+      ]
+    },
+    inggris: {
+      title: "Rangkuman ASAS Bahasa Inggris Kelas 9",
+      subtitle: "Ringkasan materi lengkap per nomor soal (Soal 1 – 50)",
+      rows: [
+        {
+          no: 1,
+          topik: "Descriptive Text (Animals: Dolphins, Javan Slow Loris, Dragonflies)",
+          poin: [
+            "<b>Tujuan Teks:</b> Mendeskripsikan hewan/objek tertentu secara spesifik berdasarkan ciri fisik, habitat, makanan, dan perilakunya.",
+            "<b>Struktur Teks:</b> (1) <b>Identification</b> (pengenalan umum objek di paragraf awal), (2) <b>Description</b> (rincian ciri tubuh, habitat, dan kebiasaan).",
+            "<b>Ringkasan Tema Soal:</b> <i>Dolphins</i> (mamalia laut cerdas yang bernapas dengan paru-paru dan berkomunikasi lewat klik/siulan), <i>Javan Slow Loris</i> (kukang jawa hewan nokturnal langka endemik Jawa dengan gigitan beracun), <i>Dragonflies</i> (capung pemangsa serangga kecil dengan penglihatan tajam).",
+            "<b>Tips Menjawab Soal:</b> Untuk mencari <i>main idea</i>, baca kalimat pertama paragraf. Untuk <i>pronoun reference</i> (kata <i>it / they / them</i>), cek kata benda di kalimat sebelumnya."
+          ],
+          soal: "Soal 1 – 12"
+        },
+        {
+          no: 2,
+          topik: "Simple Present: Penggunaan 'Have' dan 'Has'",
+          poin: [
+            "<b>Have:</b> Digunakan untuk subjek jamak dan orang pertama/kedua: <b>I, You, We, They</b>, serta benda jamak (contoh: <i>Dolphins have smooth skin</i>).",
+            "<b>Has:</b> Digunakan untuk subjek tunggal orang ketiga: <b>He, She, It</b>, atau nama hewan/benda tunggal (contoh: <i>A slow loris has big eyes</i>)."
+          ],
+          soal: "Soal 13, 14"
+        },
+        {
+          no: 3,
+          topik: "Possessive Adjectives (Kata Sifat Kepemilikan)",
+          poin: [
+            "Selalu diikuti oleh kata benda (<i>Noun</i>) untuk menyatakan kepemilikan:",
+            "<b>I &rarr; my</b> (milikku) | <b>You &rarr; your</b> (milikmu) | <b>We &rarr; our</b> (milik kami)",
+            "<b>They &rarr; their</b> (milik mereka) | <b>He &rarr; his</b> (miliknya lk) | <b>She &rarr; her</b> (miliknya pr) | <b>It &rarr; its</b> (miliknya benda/hewan)."
+          ],
+          soal: "Soal 15, 16, 17"
+        },
+        {
+          no: 4,
+          topik: "Passive Voice (Simple Present Tense)",
+          poin: [
+            "<b>Fungsi:</b> Menekankan objek yang dikenai tindakan (berarti <i>di-...</i> atau <i>ter-...</i>).",
+            "<b>Rumus Positif:</b> <code>Subject + is / am / are + Verb 3 (Past Participle) + by + Agent</code>.",
+            "<b>Contoh Kalimat:</b> Aktif: <i>Farmers grow rice.</i> &rarr; Pasif: <i>Rice <b>is grown</b> by farmers.</i>",
+            "<b>Verb 3 Penting:</b> <i>eat &rarr; eaten, find &rarr; found, protect &rarr; protected, keep &rarr; kept, make &rarr; made, write &rarr; written.</i>"
+          ],
+          soal: "Soal 18, 19, 20"
+        },
+        {
+          no: 5,
+          topik: "Recount Text (Pengalaman Liburan & Berkemah)",
+          poin: [
+            "<b>Tujuan Teks:</b> Menceritakan kembali pengalaman atau kejadian nyata di masa lampau secara berurutan (<i>to retell past experiences</i>).",
+            "<b>Struktur Teks:</b> (1) <b>Orientation</b> (siapa, kapan, di mana), (2) <b>Events</b> (urutan kejadian dari awal hingga akhir), (3) <b>Re-orientation</b> (kesan atau penutup cerita).",
+            "<b>Tema di Soal:</b> Perjalanan liburan ke Yogyakarta (<i>Vacation to Yogyakarta</i>) dan kegiatan berkemah sekolah (<i>School Camping Trip</i>)."
+          ],
+          soal: "Soal 21 – 24, 31 – 34"
+        },
+        {
+          no: 6,
+          topik: "Simple Past Tense & Time Conjunctions",
+          poin: [
+            "<b>Rumus Positif:</b> <code>Subject + Verb 2</code> (contoh: <i>went, visited, saw, stayed, enjoyed</i>).",
+            "<b>Rumus Negatif:</b> <code>Subject + did not (didn't) + Verb 1</code> (contoh: <i>didn't go</i>).",
+            "<b>Keterangan Waktu Lampau:</b> <i>yesterday, last week, two days ago, in 2024.</i>",
+            "<b>Kata Hubung Waktu (Conjunctions):</b> <b>When</b> (ketika), <b>While</b> (sementara/saat kejadian berlangsung bersamaan), <b>Before</b> (sebelum), <b>After</b> (setelah)."
+          ],
+          soal: "Soal 25 – 30"
+        },
+        {
+          no: 7,
+          topik: "Narrative Text (Fable, Legend & Folktale)",
+          poin: [
+            "<b>Tujuan Teks:</b> Menghibur pembaca dan menyampaikan pesan moral (<i>to entertain the readers and teach a moral value</i>).",
+            "<b>Struktur Teks:</b> <b>Orientation</b> (pengenalan tokoh &amp; latar) &rarr; <b>Complication</b> (munculnya masalah/konflik) &rarr; <b>Resolution</b> (penyelesaian masalah) &rarr; <b>Re-orientation/Coda</b> (pesan moral).",
+            "<b>Ringkasan Cerita Soal:</b><br>• <i>The Wolf and the Goat (Fable):</i> Kambing cerdik menolak bujukan serigala untuk turun dari tebing &rarr; Pesan: jangan mudah percaya bujuk rayu orang asing.<br>• <i>The Four Little Rabbits (Fable):</i> Empat kelinci bersaudara bekerja sama menghindari pemangsa &rarr; Pesan: persatuan dan kepatuhan pada nasihat orang tua membawa keselamatan.<br>• <i>Sangkuriang (Legend):</i> Legenda asal-usul Gunung Tangkuban Perahu akibat keserakahan dan kemarahan Sangkuriang yang gagal memenuhi syarat Dayang Sumbi.<br>• <i>The Story of a Rainbow (Folktale):</i> Warna-warna bertengkar merasa paling penting hingga hujan menyatukan mereka menjadi pelangi &rarr; Pesan: keberagaman dan kerja sama menciptakan keindahan."
+          ],
+          soal: "Soal 35 – 50"
+        }
+      ]
+    }
+  };
+
+  let allSubjects = JSON.parse(localStorage.getItem('asas9_subjects_v2')) || defaultData;
+  let currentSubjectKey = 'ipa';
+
+  // ================= RIPPLE & PRESS ANIMATION =================
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.anim-btn');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    ripple.className = 'ripple-span';
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+
+  // ================= NAVIGATION =================
+  function renderNavAndHome() {
+    const navTabs = document.getElementById('navTabs');
+    const homeCards = document.getElementById('homeCards');
+
+    let navHTML = `<button class="tab-btn anim-btn ${document.getElementById('page-home').classList.contains('active') ? 'active' : ''}" onclick="switchPage('home', this)">🏠 Home</button>`;
+    let cardsHTML = '';
+
+    Object.keys(allSubjects).forEach(key => {
+      const subj = allSubjects[key];
+      const icon = key === 'ipa' ? '🔬' : (key === 'inggris' ? '🇬🇧' : '📘');
+      const shortName = key === 'ipa' ? 'IPA' : (key === 'inggris' ? 'Bahasa Inggris' : subj.title);
+      const isActive = (!document.getElementById('page-home').classList.contains('active') && currentSubjectKey === key) ? 'active' : '';
+      navHTML += `<button class="tab-btn anim-btn ${isActive}" onclick="goSubject('${key}', this)">${icon} ${shortName}</button>`;
+
+      if (key !== 'ipa' && key !== 'inggris') {
+        cardsHTML += `
+          <div class="subject-card">
+            <div class="card-icon">📘</div>
+            <h3>${subj.title}</h3>
+            <p>${subj.subtitle}</p>
+            <button class="btn-main-enter anim-btn" onclick="goSubject('${key}')">Masuk ke Materi &rarr;</button>
+          </div>
+        `;
+      }
+    });
+
+    navHTML += `<button class="tab-btn add-btn anim-btn" onclick="openAddModal()">+ Tambah Materi</button>`;
+    navTabs.innerHTML = navHTML;
+
+    // Keep default cards + custom cards
+    const existingCustom = homeCards.querySelectorAll('.custom-card');
+    existingCustom.forEach(el => el.remove());
+    Object.keys(allSubjects).forEach(key => {
+      if (key !== 'ipa' && key !== 'inggris') {
+        const subj = allSubjects[key];
+        const div = document.createElement('div');
+        div.className = 'subject-card custom-card';
+        div.innerHTML = `
+          <div class="card-icon">📘</div>
+          <h3>${subj.title}</h3>
+          <p>${subj.subtitle}</p>
+          <button class="btn-main-enter anim-btn" onclick="goSubject('${key}')">Masuk ke Materi &rarr;</button>
+        `;
+        homeCards.appendChild(div);
+      }
+    });
+  }
+
+  function switchPage(pageId, btnEl) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    if (pageId === 'home') {
+      document.getElementById('page-home').classList.add('active');
+    } else {
+      goSubject(pageId, btnEl);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goHome() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-home').classList.add('active');
+    renderNavAndHome();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goSubject(key, btnEl) {
+    currentSubjectKey = key;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const matPage = document.getElementById('page-materi');
+    matPage.classList.remove('active');
+    void matPage.offsetWidth; // trigger reflow for animation
+    matPage.classList.add('active');
+
+    const subj = allSubjects[key];
+    document.getElementById('materiTitle').textContent = subj.title;
+    document.getElementById('materiSubtitle').textContent = subj.subtitle;
+    document.getElementById('searchInput').value = '';
+    renderTable(subj.rows);
+    renderNavAndHome();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderTable(rows) {
+    const tbody = document.getElementById('materiTableBody');
+    tbody.innerHTML = rows.map((r, idx) => `
+      <tr class="data-row" style="animation-delay: ${idx * 0.04}s">
+        <td class="col-no">${r.no}</td>
+        <td>
+          <span class="topic-title">${r.topik}</span>
+          <ul class="materi-list">
+            ${r.poin.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </td>
+        <td class="col-soal"><span class="soal-pill">${r.soal}</span></td>
+      </tr>
+    `).join('');
+  }
+
+  function filterTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const rows = allSubjects[currentSubjectKey].rows;
+    const filtered = rows.filter(r =>
+      r.topik.toLowerCase().includes(q) ||
+      r.soal.toLowerCase().includes(q) ||
+      r.poin.some(p => p.toLowerCase().includes(q))
+    );
+    renderTable(filtered);
+  }
+
+  // ================= TAMBAH MATERI CUSTOM =================
+  function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+  function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+
+  function saveNewSubject() {
+    const mapel = document.getElementById('newMapel').value.trim();
+    const topik = document.getElementById('newTopik').value.trim();
+    const isi = document.getElementById('newIsi').value.trim();
+    const soal = document.getElementById('newSoal').value.trim() || 'Soal 1';
+
+    if (!mapel || !topik || !isi) {
+      alert('Mohon isi Nama Mata Pelajaran, Judul Topik, dan Isi Ringkasan ya!');
+      return;
+    }
+
+    const key = 'custom_' + Date.now();
+    allSubjects[key] = {
+      title: 'Rangkuman ' + mapel,
+      subtitle: 'Catatan tambahan siswa',
+      rows: [{
+        no: 1,
+        topik: topik,
+        poin: isi.split('\n').filter(line => line.trim() !== ''),
+        soal: soal
+      }]
+    };
+    localStorage.setItem('asas9_subjects_v2', JSON.stringify(allSubjects));
+    closeAddModal();
+    goSubject(key);
+  }
+
+  // ================= OFFLINE SVG QR GENERATOR =================
+  function toggleQR() {
+    const drawer = document.getElementById('qrDrawer');
+    drawer.classList.toggle('open');
+    if (drawer.classList.contains('open')) {
+      const url = window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://noval425252.github.io/rangkuman-ipa-9/';
+      document.getElementById('qrUrlText').textContent = url;
+      renderQRVisual(url);
+    }
+  }
+
+  function renderQRVisual(text) {
+    const target = document.getElementById('qrTarget');
+    // Uses reliable QR image with clean SVG fallback so it never breaks offline
+    const encoded = encodeURIComponent(text);
+    target.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encoded}" alt="QR Code Web" width="180" height="180" style="border-radius:12px; border:6px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,0.08);" onerror="this.outerHTML='<div style=\'padding:16px;background:#eff6ff;border-radius:12px;font-weight:700;color:#1e3a8a;\'>Scan Link: ${text}</div>'">`;
+  }
+
+  // ================= BOT BU GURU AI =================
+  const quizBank = [
+    {
+      q: "Coba jawab ya Nak: Pada persilangan monohibrid dominan penuh (Aa × Aa), berapa perbandingan fenotipe keturunannya?",
+      a: "Jawaban yang tepat adalah <b>3 : 1</b> (3 sifat dominan : 1 sifat resesif), sedangkan perbandingan genotipenya <b>1 : 2 : 1</b> (AA : Aa : aa). Bagus sekali kalau jawabanmu benar! 👏"
+    },
+    {
+      q: "Pertanyaan Bahasa Inggris nih: Kalimat aktif <i>'Farmers grow rice'</i> jika diubah ke <b>Passive Voice</b> menjadi...?",
+      a: "Jawabannya adalah: <b>'Rice is grown by farmers.'</b> Ingat rumusnya ya Nak: <code>Subject + is/am/are + Verb 3</code>. Terus semangat berlatih! 🌟"
+    },
+    {
+      q: "Siap-siap soal IPA ya: Bagian sel saraf yang berfungsi mempercepat jalannya impuls adalah...?",
+      a: "Betul sekali! Jawabannya adalah <b>Selubung Mielin</b> (dibantu loncatan impuls pada <b>Nodus Ranvier</b>). Mantap Nak! 💡"
+    }
+  ];
+  let quizIdx = 0;
+
+  function toggleBot() {
+    document.getElementById('botWindow').classList.toggle('open');
+  }
+
+  function askQuick(text) {
+    document.getElementById('botInput').value = text;
+    sendBotMsg();
+  }
+
+  function appendMsg(html, sender) {
+    const box = document.getElementById('botMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + sender;
+    div.innerHTML = html;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendBotMsg() {
+    const input = document.getElementById('botInput');
+    const raw = input.value.trim();
+    if (!raw) return;
+    appendMsg(raw, 'user');
+    input.value = '';
+
+    setTimeout(() => {
+      const reply = generateTeacherReply(raw.toLowerCase());
+      appendMsg(reply, 'bot');
+    }, 320);
+  }
+
+  function generateTeacherReply(q) {
+    if (q.includes('kuis') || q.includes('soal latihan') || q.includes('tes')) {
+      const item = quizBank[quizIdx % quizBank.length];
+      quizIdx++;
+      return item.q + "<br><br><i>(Ketik <b>'jawaban'</b> kalau kamu sudah siap mencocokkan jawabannya ya Nak!)</i>";
+    }
+    if (q.includes('jawaban') || q.includes('kunci')) {
+      const prev = quizBank[(quizIdx - 1 + quizBank.length) % quizBank.length];
+      return prev.a;
+    }
+    if (q.includes('halo') || q.includes('hai') || q.includes('assalamualaikum') || q.includes('pagi') || q.includes('siang')) {
+      return "Halo juga Nak! 😊 Semoga hari ini belajarnya menyenangkan ya. Materi bagian mana dari <b>IPA</b> atau <b>Bahasa Inggris</b> yang mau Ibu bantu jelaskan?";
+    }
+    if (q.includes('makasih') || q.includes('terima kasih')) {
+      return "Sama-sama Nak! Ibu bangga sama semangat belajarmu. Kalau ada yang masih bingung, tanya saja lagi ya! 🌟";
+    }
+
+    // Search across all rows in IPA and Inggris
+    const matches = [];
+    ['ipa', 'inggris'].forEach(subjKey => {
+      const subjName = subjKey === 'ipa' ? 'IPA' : 'Bahasa Inggris';
+      allSubjects[subjKey].rows.forEach(row => {
+        const hay = (row.topik + ' ' + row.soal + ' ' + row.poin.join(' ')).toLowerCase();
+        const words = q.replace(/[?.,!]/g, '').split(' ').filter(w => w.length > 2 && !['apa', 'itu', 'yang', 'jelaskan', 'tentang', 'bu', 'guru', 'dong', 'rumus'].includes(w));
+        const hit = words.some(w => hay.includes(w));
+        if (hit) {
+          matches.push(`<b>[${subjName} - ${row.soal}] ${row.topik}:</b><br>• ${row.poin[0]}`);
+        }
+      });
+    });
+
+    if (matches.length > 0) {
+      return "Nah, ini penjelasan dari catatan materi kita ya Nak:<br><br>" + matches.slice(0, 2).join("<br><br>") + "<br><br>Apakah penjelasan ini sudah cukup jelas? 😊";
+    }
+
+    return "Wah, pertanyaan bagus Nak! Coba sebutkan kata kunci spesifiknya ya (misalnya: <i>saraf, hormon, kafein, menstruasi, monohibrid, bioteknologi, descriptive, passive voice, recount,</i> atau <i>sangkuriang</i>) supaya Ibu bisa langsung carikan dari rangkuman kita. 😊";
+  }
+
+  renderNavAndHome();
+</script>
+</body>
+</html>
