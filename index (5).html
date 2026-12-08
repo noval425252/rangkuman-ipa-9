@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ringkasan Materi ASAS Kelas 9</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --primary-soft: #eff6ff;
+    --accent: #0ea5e9;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+
+  /* Top Navbar */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 7px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .nav-btn:hover { background: var(--primary-soft); color: var(--primary); transform: translateY(-1px); }
+  .nav-btn:active { transform: scale(0.92); }
+  .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25); }
+  .nav-btn.quiz-link { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .nav-btn.quiz-link:hover { background: #fde68a; }
+
+  /* Ripple effect */
+  .ripple {
+    position: absolute; border-radius: 50%; transform: scale(0);
+    animation: rippleAnim 0.55s linear; background: rgba(255, 255, 255, 0.55); pointer-events: none;
+  }
+  .nav-btn .ripple, .card-btn .ripple { background: rgba(59, 130, 246, 0.28); }
+  @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+  /* Page Transitions */
+  .page { display: none; animation: fadeSlide 0.35s ease; }
+  .page.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Home Hero (Top Blue Gradient, Bottom White) */
+  .hero-blue {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+    color: #fff; padding: 48px 20px 64px; text-align: center;
+    border-bottom-left-radius: 28px; border-bottom-right-radius: 28px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
+  }
+  .hero-blue h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .hero-blue p { max-width: 560px; margin: 0 auto 24px; font-size: 0.96rem; opacity: 0.92; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn-main {
+    background: #fff; color: var(--primary); border: none; padding: 13px 24px;
+    border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    position: relative; overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    animation: pulseGlow 2.4s infinite;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-main:hover { transform: translateY(-2px) scale(1.02); }
+  .btn-main:active { transform: scale(0.93); }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); }
+    50% { box-shadow: 0 8px 26px rgba(255, 255, 255, 0.45); }
+  }
+
+  .btn-outline-white {
+    background: rgba(255,255,255,0.14); color: #fff; border: 1.5px solid rgba(255,255,255,0.65);
+    padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.24); }
+  .btn-outline-white:active { transform: scale(0.93); }
+
+  /* Home Content Cards (White Area) */
+  .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 88px; }
+  .home-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-top: -34px;
+  }
+  .subject-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s, border-color 0.22s;
+  }
+  .subject-card:hover { transform: translateY(-4px); border-color: var(--primary-light); box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12); }
+  .subject-card:active { transform: scale(0.96); }
+  .card-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
+  }
+  .subject-card h3 { font-size: 1.08rem; margin-bottom: 6px; color: var(--text); }
+  .subject-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+  .card-tag { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 4px 10px; border-radius: 8px; }
+
+  /* Material View */
+  .section-header {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+  .search-box {
+    width: 100%; max-width: 320px; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 12px; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--primary-light); }
+
+  .table-wrap {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 600px; }
+  th {
+    background: var(--primary); color: #fff; text-align: left; padding: 12px 14px;
+    font-size: 0.86rem; font-weight: 700;
+  }
+  td { padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .col-no { width: 52px; font-weight: 700; color: var(--primary); text-align: center; }
+  .col-soal { width: 125px; font-weight: 700; color: #0369a1; background: #f0f9ff; text-align: center; font-size: 0.82rem; }
+  .materi-title { font-weight: 700; color: #0f172a; margin-bottom: 4px; display: block; }
+  .materi-detail { color: #334155; font-size: 0.88rem; }
+  .materi-detail ul { padding-left: 18px; margin-top: 4px; }
+  .materi-detail li { margin-bottom: 3px; }
+  .formula { display: inline-block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 2px 8px; border-radius: 6px; font-family: monospace; font-size: 0.84rem; margin: 3px 0; }
+
+  /* Modal (QR & Custom Subject) */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    z-index: 300; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; animation: fadeSlide 0.25s ease; }
+  .modal-box {
+    background: #fff; border-radius: 20px; max-width: 420px; width: 100%; padding: 22px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25); text-align: center;
+  }
+  .modal-box h3 { color: var(--primary); margin-bottom: 8px; }
+  .modal-box p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+  .qr-frame { background: #fff; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 14px; display: inline-block; margin-bottom: 12px; }
+  .input-field { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+  .btn-primary {
+    background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 10px;
+    font-weight: 700; cursor: pointer; transition: transform 0.15s;
+  }
+  .btn-primary:active { transform: scale(0.94); }
+  .btn-secondary {
+    background: #e2e8f0; color: #334155; border: none; padding: 10px 18px; border-radius: 10px;
+    font-weight: 700; cursor: pointer; margin-left: 6px;
+  }
+
+  /* Floating AI Teacher Bot */
+  .bot-fab {
+    position: fixed; right: 18px; bottom: 18px; z-index: 250;
+    background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff;
+    border: none; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.35); cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    animation: floatBot 3s ease-in-out infinite;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bot-fab:active { transform: scale(0.92); }
+  @keyframes floatBot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .chat-window {
+    display: none; position: fixed; right: 16px; bottom: 76px; z-index: 260;
+    width: calc(100% - 32px); max-width: 370px; height: 470px;
+    background: #fff; border: 1px solid var(--border); border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22); flex-direction: column; overflow: hidden;
+  }
+  .chat-window.open { display: flex; animation: fadeSlide 0.25s ease; }
+  .chat-header {
+    background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff;
+    padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .chat-header-info strong { display: block; font-size: 0.95rem; }
+  .chat-header-info span { font-size: 0.76rem; opacity: 0.9; }
+  .chat-close { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 700; }
+  .chat-body { flex: 1; padding: 12px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 0.85rem; line-height: 1.48; }
+  .msg.bot { background: #fff; border: 1px solid var(--border); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .quick-chips { padding: 6px 10px; background: #fff; border-top: 1px solid var(--border); display: flex; gap: 6px; overflow-x: auto; }
+  .chip {
+    white-space: nowrap; font-size: 0.75rem; background: var(--primary-soft); color: var(--primary);
+    border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-weight: 600;
+  }
+  .chat-input-row { display: flex; padding: 10px; background: #fff; border-top: 1px solid var(--border); gap: 6px; }
+  .chat-input-row input { flex: 1; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 11px; font-size: 0.86rem; outline: none; }
+  .chat-input-row button { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand" onclick="switchPage('home')">📘 Ringkasan ASAS Kelas 9</div>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-target="home" onclick="switchPage('home', this)">🏠 Home</button>
+      <button class="nav-btn" data-target="ipa" onclick="switchPage('ipa', this)">🔬 IPA (1–43)</button>
+      <button class="nav-btn" data-target="inggris" onclick="switchPage('inggris', this)">🇬🇧 B. Inggris (1–50)</button>
+      <button class="nav-btn quiz-link" onclick="window.location.href='soal-inggris.html'">📝 30 Soal Inggris</button>
+      <button class="nav-btn" onclick="openAddModal()">➕ Tambah Mapel</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+    <div class="hero-blue">
+      <div class="hero-badge">✨ Persiapan ASAS Kelas IX</div>
+      <h1>Ringkasan Materi ASAS Kelas 9</h1>
+      <p>Catatan inti terstruktur ala guru lengkap dengan pengelompokan nomor soal, latihan soal interaktif, dan asisten Bu Guru AI yang siap membantu belajarmu.</p>
+      <div class="hero-actions">
+        <button class="btn-main" onclick="switchPage('ipa')">🚀 Mulai Belajar IPA</button>
+        <button class="btn-outline-white" onclick="switchPage('inggris')">🇬🇧 Materi B. Inggris</button>
+        <button class="btn-outline-white" onclick="openQrModal()">📱 Scan QR untuk Masuk</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="home-grid" id="homeCards">
+        <div class="subject-card" onclick="switchPage('ipa')">
+          <div class="card-icon">🔬</div>
+          <h3>Ilmu Pengetahuan Alam (IPA)</h3>
+          <p>Sistem Saraf & Indra, Hormon, Zat Adiktif, Reproduksi, Pewarisan Sifat (Persilangan), dan Bioteknologi.</p>
+          <span class="card-tag">Soal No. 1 – 43</span>
+        </div>
+
+        <div class="subject-card" onclick="switchPage('inggris')">
+          <div class="card-icon">🇬🇧</div>
+          <h3>Bahasa Inggris</h3>
+          <p>Descriptive Text, Have/Has, Possessive Adjectives, Passive Voice, Recount Text, Simple Past, & Narrative Text.</p>
+          <span class="card-tag">Soal No. 1 – 50</span>
+        </div>
+
+        <div class="subject-card" onclick="window.location.href='soal-inggris.html'">
+          <div class="card-icon">🏆</div>
+          <h3>Latihan 30 Soal Bahasa Inggris</h3>
+          <p>Uji pemahaman dengan 30 soal pilihan ganda bacaan panjang sesuai kisi-kisi, lengkap dengan skor & papan peringkat.</p>
+          <span class="card-tag" style="background:#fef3c7;color:#b45309;">Mulai Kuis &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IPA PAGE -->
+  <section id="page-ipa" class="page">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>🔬 Rangkuman ASAS IPA Kelas 9</h2>
+          <span style="font-size:0.84rem;color:var(--muted);">Disusun urut sesuai kisi-kisi soal nomor 1 sampai 43</span>
+        </div>
+        <input type="text" class="search-box" placeholder="Cari materi IPA (misal: hormon, monohibrid)..." oninput="filterTable('table-ipa', this.value)">
+      </div>
+      <div class="table-wrap">
+        <table id="table-ipa">
+          <thead>
+            <tr>
+              <th class="col-no">No</th>
+              <th>Materi & Penjelasan Inti</th>
+              <th class="col-soal">Nomor Soal</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-ipa"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAHASA INGGRIS PAGE -->
+  <section id="page-inggris" class="page">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>🇬🇧 Rangkuman ASAS Bahasa Inggris Kelas 9</h2>
+          <span style="font-size:0.84rem;color:var(--muted);">Disusun sesuai kisi-kisi soal nomor 1 sampai 50</span>
+        </div>
+        <input type="text" class="search-box" placeholder="Cari materi Inggris (misal: passive, sangkuriang)..." oninput="filterTable('table-inggris', this.value)">
+      </div>
+      <div class="table-wrap">
+        <table id="table-inggris">
+          <thead>
+            <tr>
+              <th class="col-no">No</th>
+              <th>Materi & Penjelasan Inti</th>
+              <th class="col-soal">Nomor Soal</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-inggris"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM SUBJECT CONTAINER -->
+  <div id="customPagesContainer"></div>
+
+  <!-- QR MODAL -->
+  <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this)closeQrModal()">
+    <div class="modal-box">
+      <h3>📱 Scan QR untuk Masuk Web</h3>
+      <p>Arahkan kamera HP temanmu ke QR Code di bawah ini untuk langsung membuka web belajar ini.</p>
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR Code Web" width="200" height="200">
+      </div>
+      <p id="qrUrlText" style="font-size:0.78rem;word-break:break-all;color:#1e40af;font-weight:600;"></p>
+      <button class="btn-primary" onclick="closeQrModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ADD SUBJECT MODAL -->
+  <div class="modal-backdrop" id="addModal" onclick="if(event.target===this)closeAddModal()">
+    <div class="modal-box">
+      <h3>➕ Tambah Mata Pelajaran Baru</h3>
+      <p>Buat tab rangkuman pelajaran baru (tersimpan otomatis di browser HP kamu).</p>
+      <input type="text" id="newMapelName" class="input-field" placeholder="Nama Mapel (contoh: IPS Kelas 9)">
+      <input type="text" id="newTopicTitle" class="input-field" placeholder="Judul Bab / Materi Utama">
+      <textarea id="newTopicDesc" class="input-field" rows="3" placeholder="Isi ringkasan materi..."></textarea>
+      <input type="text" id="newTopicSoal" class="input-field" placeholder="Nomor Soal (contoh: Soal 1 - 10)">
+      <div>
+        <button class="btn-primary" onclick="saveNewSubject()">Simpan Mapel</button>
+        <button class="btn-secondary" onclick="closeAddModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING AI TEACHER BOT -->
+  <button class="bot-fab" onclick="toggleChat()">👩‍🏫 Tanya Bu Guru AI</button>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <strong>👩‍🏫 Bu Guru ASAS AI</strong>
+        <span>Ramah & siap jelasin materi IPA & Inggris</span>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">
+        Halo Nak! 👋 Ibu siap bantu kamu belajar buat ASAS Kelas 9.<br><br>
+        Kamu bisa tanya topik materi atau langsung ketik nomor soalnya ya, misalnya:<br>
+        • <b>"inggris 21"</b> atau <b>"soal inggris 35"</b><br>
+        • <b>"ipa 18"</b> atau <b>"soal ipa 25"</b><br>
+        • <b>"rumus passive voice"</b> / <b>"persilangan monohibrid"</b>
+      </div>
+    </div>
+    <div class="quick-chips">
+      <span class="chip" onclick="sendQuick('inggris 21')">Inggris No. 21</span>
+      <span class="chip" onclick="sendQuick('ipa 18')">IPA No. 18</span>
+      <span class="chip" onclick="sendQuick('rumus passive voice')">Passive Voice</span>
+      <span class="chip" onclick="sendQuick('monohibrid')">Monohibrid</span>
+      <span class="chip" onclick="sendQuick('sangkuriang')">Sangkuriang</span>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Tanya Bu Guru di sini..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()">Kirim</button>
+    </div>
+  </div>
+
+<script>
+  // DATA RANGKUMAN IPA (SOAL 1 - 43)
+  const dataIpa = [
+    { no: 1, soal: "Soal 1", nums: [1], title: "Struktur & Fungsi Sel Saraf (Neuron)", detail: "<ul><li><b>Dendrit:</b> Menerima impuls dari sel lain dan meneruskannya ke badan sel.</li><li><b>Badan Sel:</b> Mengolah impuls dan menjaga kehidupan sel saraf.</li><li><b>Akson (Neurit):</b> Menghantarkan impuls keluar dari badan sel ke neuron/efektor lain.</li><li><b>Selubung Mielin:</b> Melindungi akson dan mempercepat jalannya impuls saraf.</li></ul>" },
+    { no: 2, soal: "Soal 2", nums: [2], title: "Gerak Sadar vs Gerak Refleks", detail: "<ul><li><b>Gerak Sadar:</b> Reseptor &rarr; Saraf Sensorik &rarr; <b>Otak Besar</b> &rarr; Saraf Motorik &rarr; Efektor.</li><li><b>Gerak Refleks:</b> Reseptor &rarr; Saraf Sensorik &rarr; <b>Sumsum Tulang Belakang</b> &rarr; Saraf Motorik &rarr; Efektor (respon sangat cepat tanpa dipikir otak dulu).</li></ul>" },
+    { no: 3, soal: "Soal 3", nums: [3], title: "Bagian Otak & Fungsinya", detail: "<ul><li><b>Otak Besar (Cerebrum):</b> Pusat kecerdasan, ingatan, kesadaran, dan indra (Lobus frontal: bicara/berpikir; Oksipital: penglihatan).</li><li><b>Otak Kecil (Cerebellum):</b> Mengatur keseimbangan tubuh dan koordinasi gerak otot.</li><li><b>Batang Otak (Medula Oblongata):</b> Mengatur denyut jantung, pernapasan, dan tekanan darah.</li></ul>" },
+    { no: 4, soal: "Soal 4", nums: [4], title: "Alat Indra: Mata & Kelainan Lensa", detail: "<ul><li><b>Miopi (Rabun Jauh):</b> Bayangan jatuh di depan retina; dibantu <b>lensa cekung (-)</b> dengan rumus <span class='formula'>P = -100 / PR (cm)</span>.</li><li><b>Hipermetropi (Rabun Dekat):</b> Bayangan jatuh di belakang retina; dibantu <b>lensa cembung (+)</b>.</li></ul>" },
+    { no: 5, soal: "Soal 5", nums: [5], title: "Alat Indra: Telinga (Pendengaran & Keseimbangan)", detail: "<ul><li><b>Koklea (Rumah Siput):</b> Berisi organ Corti untuk mengubah getaran bunyi menjadi impuls saraf.</li><li><b>Saluran Setengah Lingkaran (Semisirkularis):</b> Mengatur keseimbangan dinamis tubuh.</li><li><b>Tuba Eustachius:</b> Menyeimbangkan tekanan udara telinga tengah dengan udara luar.</li></ul>" },
+    { no: 6, soal: "Soal 6 – 7", nums: [6, 7], title: "Sistem Hormon (Kelenjar Endokrin)", detail: "<ul><li><b>Hipofisis (Master of Glands):</b> Menghasilkan GH (pertumbuhan), ADH (penyerapan air di ginjal), FSH & LH.</li><li><b>Tiroid (Gondok):</b> Hormon Tiroksin untuk metabolisme tubuh.</li><li><b>Pankreas:</b> <b>Insulin</b> (menurunkan gula darah jadi glikogen) & <b>Glukagon</b> (menaikkan gula darah).</li><li><b>Adrenal:</b> Hormon Adrenalin memacu detak jantung saat tegang/darurat.</li></ul>" },
+    { no: 7, soal: "Soal 8 – 9", nums: [8, 9], title: "Homeostasis Suhu Tubuh & Kadar Air", detail: "<ul><li><b>Saat Panas:</b> Pembuluh darah kulit melebar (vasodilatasi) & kelenjar keringat aktif mengeluarkan keringat.</li><li><b>Saat Dingin:</b> Pembuluh darah menyempit (vasokonstriksi) & otot menggigil menghasilkan panas.</li><li><b>Kadar Air:</b> Kekurangan air memicu hormon <b>ADH</b> agar ginjal menyerap kembali air sehingga urine pekat.</li></ul>" },
+    { no: 8, soal: "Soal 10 – 14", nums: [10, 11, 12, 13, 14], title: "Zat Adiktif (Kafein & Alkohol)", detail: "<ul><li><b>Kafein:</b> Stimulan sistem saraf pusat. Jika waktu paruh 5 jam dan minum 200 mg, setelah 10 jam (2x waktu paruh) tersisa <span class='formula'>200 &rarr; 100 &rarr; 50 mg</span>.</li><li><b>Alkohol:</b> Depresan sistem saraf. Rumus volume alkohol murni: <span class='formula'>% Kadar &times; Volume Minuman</span>. Dampak jangka panjang: kerusakan hati (sirosis) & gangguan otak.</li></ul>" },
+    { no: 9, soal: "Soal 15 – 17", nums: [15, 16, 17], title: "Organ Reproduksi & Spermatogenesis", detail: "<ul><li><b>Pria:</b> Testis (penghasil sperma & testosteron), Epididimis (pematangan sperma), Vas deferens (saluran sperma).</li><li><b>Wanita:</b> Ovarium (penghasil ovum), <b>Tuba Fallopi/Oviduk (tempat fertilisasi)</b>, Uterus/Rahim (tempat implantasi & perkembangan janin).</li><li><b>Urutan Spermatogenesis:</b> Spermatogonium (2n) &rarr; Spermatosit primer (2n) &rarr; Spermatosit sekunder (n) &rarr; Spermatid (n) &rarr; Spermatozoa (n).</li></ul>" },
+    { no: 10, soal: "Soal 18 – 20", nums: [18, 19, 20], title: "Siklus Menstruasi & Kontrasepsi", detail: "<ul><li><b>4 Fase Menstruasi:</b> Fase Menstruasi (peluruhan endometrium) &rarr; Fase Folikuler/Pra-ovulasi (FSH memicu folikel, estrogen menebalkan dinding rahim) &rarr; <b>Fase Ovulasi</b> (lonjakan LH melepas ovum, terjadi 14 hari sebelum haid berikutnya) &rarr; Fase Luteal (progesteron mempertahankan dinding rahim).</li><li><b>Kontrasepsi Permanen:</b> <b>Vasektomi</b> (mengikat vas deferens pada pria) dan <b>Tubektomi</b> (mengikat tuba fallopi pada wanita).</li></ul>" },
+    { no: 11, soal: "Soal 21 – 24", nums: [21, 22, 23, 24], title: "Kromosom, DNA, RNA, & Sintesis Protein", detail: "<ul><li><b>Kromosom:</b> Autosom (kromosom tubuh, 22 pasang) dan Gonosom (kromosom kelamin: XX wanita, XY pria).</li><li><b>DNA vs RNA:</b> DNA rantai ganda (gula deoksiribosa, basa A-T, C-G); RNA rantai tunggal (gula ribosa, basa A-U, C-G).</li><li><b>Sintesis Protein:</b> 1) <b>Transkripsi</b> di inti sel (DNA template &rarr; mRNA; A&rarr;U, T&rarr;A, C&rarr;G, G&rarr;C). 2) <b>Translasi</b> di ribosom (mRNA diterjemahkan tRNA menjadi asam amino/protein).</li></ul>" },
+    { no: 12, soal: "Soal 25 – 32", nums: [25, 26, 27, 28, 29, 30, 31, 32], title: "Persilangan Monohibrid & Intermediet", detail: "<ul><li><b>Monohibrid Dominan Penuh (Tt &times; Tt):</b> Rasio genotip <span class='formula'>1 TT : 2 Tt : 1 tt</span>; Rasio fenotip <span class='formula'>3 Tinggi : 1 Pendek</span>.</li><li><b>Intermediet / Semi-dominan (Mm &times; Mm):</b> Merah (MM) &times; Putih (mm) menghasilkan Merah Muda (Mm). F2 memiliki rasio fenotip <span class='formula'>1 Merah : 2 Merah Muda : 1 Putih</span>.</li></ul>" },
+    { no: 13, soal: "Soal 33 – 38", nums: [33, 34, 35, 36, 37, 38], title: "Persilangan Dihibrid & Golongan Darah", detail: "<ul><li><b>Dihibrid (BbKk &times; BbKk):</b> Rasio fenotip F2 adalah <span class='formula'>9 Bulat Kuning : 3 Bulat Hijau : 3 Kisut Kuning : 1 Kisut Hijau</span> (total 16 bagian).</li><li><b>Golongan Darah ABO:</b> Golongan A (I<sup>A</sup>I<sup>A</sup> / I<sup>A</sup>I<sup>O</sup>), Golongan B (I<sup>B</sup>I<sup>B</sup> / I<sup>B</sup>I<sup>O</sup>), Golongan AB (I<sup>A</sup>I<sup>B</sup>), Golongan O (I<sup>O</sup>I<sup>O</sup>).</li></ul>" },
+    { no: 14, soal: "Soal 39 – 43", nums: [39, 40, 41, 42, 43], title: "Bioteknologi Konvensional & Modern", detail: "<ul><li><b>Tempe:</b> Jamur <i>Rhizopus oryzae</i>. <b>Tapai & Roti:</b> Jamur <i>Saccharomyces cerevisiae</i>.</li><li><b>Yogurt:</b> Bakteri <i>Lactobacillus bulgaricus</i> & <i>Streptococcus thermophilus</i>.</li><li><b>Nata de Coco:</b> Bakteri <i>Acetobacter xylinum</i>. <b>Antibiotik Penisilin:</b> Jamur <i>Penicillium notatum</i>.</li><li><b>Rekayasa Genetika:</b> Penyisipan gen insulin manusia ke plasmid bakteri <i>E. coli</i>.</li><li><b>Reaksi Fermentasi Roti:</b> <span class='formula'>Glukosa (C6H12O6) &rarr; 2 Etanol (C2H5OH) + 2 CO2 + Energi</span> (Gas CO2 membuat adonan mengembang).</li></ul>" }
+  ];
+
+  // DATA RANGKUMAN BAHASA INGGRIS (SOAL 1 - 50)
+  const dataInggris = [
+    { no: 1, soal: "Soal 1 – 4", nums: [1, 2, 3, 4], title: "Descriptive Text: Dolphins (Lumba-lumba)", detail: "<ul><li><b>Struktur Teks:</b> <i>Identification</i> (pengenalan umum objek di paragraf 1) dan <i>Description</i> (ciri fisik, habitat, kebiasaan di paragraf berikutnya).</li><li><b>Inti Teks Dolphins:</b> Mamalia laut cerdas yang bernapas dengan paru-paru lewat <i>blowhole</i>, berkomunikasi dan berburu menggunakan <i>echolocation</i>, serta hidup berkelompok (<i>pods</i>).</li></ul>" },
+    { no: 2, soal: "Soal 5 – 8", nums: [5, 6, 7, 8], title: "Descriptive Text: Javan Slow Loris (Kukang Jawa)", detail: "<ul><li><b>Inti Teks:</b> Primata nokturnal (aktif malam hari) endemik Pulau Jawa dengan mata bulat besar untuk melihat dalam gelap. Memiliki gigitan beracun (satu-satunya primata berbisa) dan berstatus terancam punah (<i>critically endangered</i>).</li><li><b>Tips Soal Reading:</b> Kata ganti <i>'It / Its'</i> merujuk pada hewan tunggal yang sedang dibahas; <i>'They / Their'</i> merujuk pada bentuk jamak.</li></ul>" },
+    { no: 3, soal: "Soal 9 – 12", nums: [9, 10, 11, 12], title: "Descriptive Text: Dragonflies (Capung)", detail: "<ul><li><b>Inti Teks:</b> Serangga penerbang ulung dengan dua pasang sayap transparan yang dapat terbang mundur maupun melayang diam (<i>hover</i>), mata majemuk besar, dan berperan sebagai predator alami nyamuk.</li></ul>" },
+    { no: 4, soal: "Soal 13 – 14", nums: [13, 14], title: "Simple Present Tense: Have vs Has", detail: "<ul><li><b>Have:</b> Digunakan untuk subjek <b>I, You, We, They</b>, dan benda jamak (contoh: <i>Dolphins have smooth skin</i>).</li><li><b>Has:</b> Digunakan untuk subjek tunggal <b>He, She, It</b> (contoh: <i>A dragonfly has four wings</i>).</li></ul>" },
+    { no: 5, soal: "Soal 15 – 17", nums: [15, 16, 17], title: "Possessive Adjectives (Kata Ganti Kepemilikan)", detail: "<ul><li>Pasangan wajib dihafal: I &rarr; <b>my</b>, You &rarr; <b>your</b>, We &rarr; <b>our</b>, They &rarr; <b>their</b>, He &rarr; <b>his</b>, She &rarr; <b>her</b>, It (hewan/benda tunggal) &rarr; <b>its</b>.</li></ul>" },
+    { no: 6, soal: "Soal 18 – 20", nums: [18, 19, 20], title: "Passive Voice (Simple Present)", detail: "<ul><li><b>Rumus Utama:</b> <span class='formula'>Subject + is / am / are + Verb 3 + (by Agent)</span></li><li><b>Cara Mengubah:</b> Objek kalimat aktif dipindah ke depan menjadi subjek kalimat pasif. Contoh: <i>People protect slow lorises</i> &rarr; <i>Slow lorises <b>are protected</b> by people</i>.</li></ul>" },
+    { no: 7, soal: "Soal 21 – 24", nums: [21, 22, 23, 24], title: "Recount Text: Vacation to Yogyakarta", detail: "<ul><li><b>Tujuan Komunikatif:</b> Menceritakan kembali pengalaman atau kejadian masa lampau secara berurutan (<i>to retell past events/experiences</i>).</li><li><b>Struktur Teks:</b> <i>Orientation</i> (siapa, kapan, di mana) &rarr; <i>Events</i> (urutan kegiatan) &rarr; <i>Re-orientation</i> (kesan/penutup).</li><li><b>Inti Teks Yogyakarta:</b> Mengunjungi Candi Borobudur/Prambanan, Malioboro, membeli oleh-oleh bakpia, dan merasa senang.</li></ul>" },
+    { no: 8, soal: "Soal 25 – 30", nums: [25, 26, 27, 28, 29, 30], title: "Simple Past Tense & Temporal Conjunctions", detail: "<ul><li><b>Pola Positif:</b> <span class='formula'>Subject + Verb 2</span> (contoh: <i>went, visited, saw, felt, bought</i>).</li><li><b>Pola Negatif:</b> <span class='formula'>Subject + did not (didn't) + Verb 1</span>.</li><li><b>Conjunctions (Kata Hubung Waktu):</b> <b>When</b> (ketika), <b>While</b> (sementara/saat dua kejadian berlangsung bersamaan), <b>Before</b> (sebelum), <b>After</b> (setelah).</li></ul>" },
+    { no: 9, soal: "Soal 31 – 34", nums: [31, 32, 33, 34], title: "Recount Text: School Camping Trip", detail: "<ul><li><b>Inti Teks:</b> Kegiatan berkemah sekolah: mendirikan tenda (<i>pitched tents</i>), memasak bersama, menyalakan api unggun (<i>campfire</i>), dan jelajah alam.</li></ul>" },
+    { no: 10, soal: "Soal 35 – 38", nums: [35, 36, 37, 38], title: "Narrative Text (Fable): The Wolf and The Goat", detail: "<ul><li><b>Tujuan & Struktur Narrative:</b> Menghibur dan memberi pesan moral (<i>to amuse/entertain readers and teach a moral value</i>). Struktur: <i>Orientation &rarr; Complication &rarr; Resolution &rarr; Coda/Moral</i>.</li><li><b>Moral Value:</b> Jangan mudah tertipu oleh bujuk rayu orang asing/musuh yang berpura-pura baik (<i>Do not easily trust strangers' sweet words</i>).</li></ul>" },
+    { no: 11, soal: "Soal 39 – 42", nums: [39, 40, 41, 42], title: "Narrative Text (Fable): The Four Little Rabbits", detail: "<ul><li><b>Inti Cerita & Moral Value:</b> Empat kelinci kecil menghadapi bahaya/masalah dan selamat karena bekerja sama, mematuhi nasihat ibu, dan tidak ceroboh (<i>Unity and obedience keep us safe</i>).</li></ul>" },
+    { no: 12, soal: "Soal 43 – 46", nums: [43, 44, 45, 46], title: "Narrative Text (Legend): Sangkuriang", detail: "<ul><li><b>Inti Cerita:</b> Legenda asal-usul Gunung Tangkuban Perahu (Jawa Barat). Sangkuriang jatuh cinta pada ibu kandungnya sendiri (Dayang Sumbi) dan gagal menyelesaikan syarat membuat danau serta perahu dalam semalam.</li><li><b>Moral Value:</b> Kendalikan amarah dan hargai kejujuran serta nasihat orang tua.</li></ul>" },
+    { no: 13, soal: "Soal 47 – 50", nums: [47, 48, 49, 50], title: "Narrative Text (Folktale): The Story of a Rainbow", detail: "<ul><li><b>Inti Cerita:</b> Warna-warna bertengkar merasa dirinya paling penting hingga Hujan menyatukan mereka berdampingan membentuk pelangi indah di langit.</li><li><b>Moral Value:</b> Perbedaan bukan alasan untuk bertengkar; kebersamaan dan saling menghargai menciptakan keindahan (<i>Unity in diversity creates beauty</i>).</li></ul>" }
+  ];
+
+  // RENDER TABLES
+  function renderTable(tbodyId, items) {
+    const tbody = document.getElementById(tbodyId);
+    tbody.innerHTML = items.map(item => `
+      <tr>
+        <td class="col-no">${item.no}</td>
+        <td>
+          <span class="materi-title">${item.title}</span>
+          <div class="materi-detail">${item.detail}</div>
+        </td>
+        <td class="col-soal">${item.soal}</td>
+      </tr>
+    `).join('');
+  }
+  renderTable('tbody-ipa', dataIpa);
+  renderTable('tbody-inggris', dataInggris);
+
+  // SEARCH FILTER
+  function filterTable(tableId, keyword) {
+    const q = keyword.toLowerCase().trim();
+    const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+    rows.forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  // PAGE SWITCHING
+  function switchPage(pageId, btnEl) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + pageId);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) {
+      btnEl.classList.add('active');
+    } else {
+      const autoBtn = document.querySelector(`.nav-btn[data-target="${pageId}"]`);
+      if (autoBtn) autoBtn.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // RIPPLE EFFECT ON BUTTONS
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .subject-card');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const circle = document.createElement('span');
+    const diameter = Math.max(rect.width, rect.height);
+    circle.style.width = circle.style.height = diameter + 'px';
+    circle.style.left = (e.clientX - rect.left - diameter / 2) + 'px';
+    circle.style.top = (e.clientY - rect.top - diameter / 2) + 'px';
+    circle.classList.add('ripple');
+    const old = btn.querySelector('.ripple');
+    if (old) old.remove();
+    btn.appendChild(circle);
+  });
+
+  // QR CODE MODAL
+  function openQrModal() {
+    const currentUrl = window.location.href.startsWith('http')
+      ? window.location.href
+      : 'https://noval425252.github.io/rangkuman-ipa-9/';
+    document.getElementById('qrUrlText').textContent = currentUrl;
+    document.getElementById('qrImage').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(currentUrl);
+    document.getElementById('qrModal').classList.add('open');
+  }
+  function closeQrModal() {
+    document.getElementById('qrModal').classList.remove('open');
+  }
+
+  // CUSTOM SUBJECT (LOCALSTORAGE)
+  function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+  function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+
+  function loadCustomSubjects() {
+    const saved = JSON.parse(localStorage.getItem('asas_custom_mapel') || '[]');
+    const nav = document.getElementById('navLinks');
+    const container = document.getElementById('customPagesContainer');
+    saved.forEach((m, idx) => {
+      const id = 'custom-' + idx;
+      if (!document.querySelector(`.nav-btn[data-target="${id}"]`)) {
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn';
+        btn.setAttribute('data-target', id);
+        btn.textContent = '📚 ' + m.name;
+        btn.onclick = function() { switchPage(id, btn); };
+        nav.insertBefore(btn, nav.lastElementChild);
+
+        const sec = document.createElement('section');
+        sec.id = 'page-' + id;
+        sec.className = 'page';
+        sec.innerHTML = `
+          <div class="container">
+            <div class="section-header"><h2>📚 Rangkuman ${m.name}</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th class="col-no">No</th><th>Materi & Penjelasan Inti</th><th class="col-soal">Nomor Soal</th></tr></thead>
+                <tbody><tr><td class="col-no">1</td><td><span class="materi-title">${m.title}</span><div class="materi-detail">${m.desc}</div></td><td class="col-soal">${m.soal}</td></tr></tbody>
+              </table>
+            </div>
+          </div>`;
+        container.appendChild(sec);
+      }
+    });
+  }
+  loadCustomSubjects();
+
+  function saveNewSubject() {
+    const name = document.getElementById('newMapelName').value.trim();
+    const title = document.getElementById('newTopicTitle').value.trim();
+    const desc = document.getElementById('newTopicDesc').value.trim();
+    const soal = document.getElementById('newTopicSoal').value.trim() || 'Soal 1';
+    if (!name || !title || !desc) { alert('Isi nama mapel, judul bab, dan materinya dulu ya!'); return; }
+    const saved = JSON.parse(localStorage.getItem('asas_custom_mapel') || '[]');
+    saved.push({ name, title, desc, soal });
+    localStorage.setItem('asas_custom_mapel', JSON.stringify(saved));
+    closeAddModal();
+    loadCustomSubjects();
+    switchPage('custom-' + (saved.length - 1));
+  }
+
+  // ACCURATE AI TEACHER BOT (EXACT NUMBER MATCHING)
+  function toggleChat() {
+    document.getElementById('chatWindow').classList.toggle('open');
+  }
+  function sendQuick(text) {
+    document.getElementById('chatInput').value = text;
+    sendMessage();
+  }
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const raw = input.value.trim();
+    if (!raw) return;
+    appendMsg(raw, 'user');
+    input.value = '';
+    setTimeout(() => {
+      appendMsg(getTeacherReply(raw), 'bot');
+    }, 280);
+  }
+  function appendMsg(html, sender) {
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg ' + sender;
+    div.innerHTML = html;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function getTeacherReply(query) {
+    const q = query.toLowerCase().trim();
+    if (/^(halo|hai|hi|pagi|siang|sore|malam|assalamualaikum|p|tes)/.test(q)) {
+      return "Halo juga Nak! 😊 Semangat belajarnya ya. Mau Ibu jelasin materi <b>IPA</b> atau <b>Bahasa Inggris</b> nomor berapa nih?";
+    }
+
+    // Exact number extraction (so 21 NEVER matches 1)
+    const numMatch = q.match(/\b(\d{1,2})\b/);
+    const isIpa = /\b(ipa|biologi|fisika|saraf|hormon|kafein|reproduksi|menstruasi|kromosom|dna|rna|monohibrid|dihibrid|bioteknologi)\b/.test(q);
+    const isInggris = /\b(inggris|english|bing|descriptive|recount|narrative|passive|past|sangkuriang|dolphin|loris|dragonfly|rainbow)\b/.test(q);
+
+    if (numMatch) {
+      const n = parseInt(numMatch[1], 10);
+      const foundIpa = dataIpa.find(d => d.nums.includes(n));
+      const foundEng = dataInggris.find(d => d.nums.includes(n));
+
+      if (isInggris && foundEng) {
+        return `Ini materi <b>Bahasa Inggris (${foundEng.soal})</b> ya Nak:<br><b>${foundEng.title}</b>${foundEng.detail}`;
+      }
+      if (isIpa && foundIpa) {
+        return `Ini materi <b>IPA (${foundIpa.soal})</b> ya Nak:<br><b>${foundIpa.title}</b>${foundIpa.detail}`;
+      }
+      if (foundIpa && foundEng) {
+        return `Untuk <b>Nomor ${n}</b> ada di kedua mapel ini Nak:<br><br>🔬 <b>IPA (${foundIpa.soal}) — ${foundIpa.title}:</b>${foundIpa.detail}<br>🇬🇧 <b>B. Inggris (${foundEng.soal}) — ${foundEng.title}:</b>${foundEng.detail}`;
+      }
+      if (foundEng) {
+        return `Untuk <b>Nomor ${n}</b> ada di <b>Bahasa Inggris (${foundEng.soal})</b>:<br><b>${foundEng.title}</b>${foundEng.detail}`;
+      }
+      if (foundIpa) {
+        return `Untuk <b>Nomor ${n}</b> ada di <b>IPA (${foundIpa.soal})</b>:<br><b>${foundIpa.title}</b>${foundIpa.detail}`;
+      }
+      return `Maaf Nak, nomor soal <b>${n}</b> di luar daftar kisi-kisi (IPA 1–43 dan B. Inggris 1–50). Coba cek lagi nomornya ya!`;
+    }
+
+    // Keyword search across IPA & English
+    const allTopics = [
+      ...dataIpa.map(d => ({ mapel: '🔬 IPA', ...d })),
+      ...dataInggris.map(d => ({ mapel: '🇬🇧 B. Inggris', ...d }))
+    ];
+    const words = q.replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2 && !['apa','itu','jelaskan','tentang','materi','soal','nomor','rumus','yang','dan','buat'].includes(w));
+
+    let bestMatch = null;
+    let bestScore = 0;
+    allTopics.forEach(item => {
+      const hay = (item.title + ' ' + item.detail).toLowerCase();
+      let score = 0;
+      words.forEach(w => { if (hay.includes(w)) score += (item.title.toLowerCase().includes(w) ? 3 : 1); });
+      if (score > bestScore) { bestScore = score; bestMatch = item; }
+    });
+
+    if (bestMatch && bestScore > 0) {
+      return `Ibu ketemu materinya di <b>${bestMatch.mapel} (${bestMatch.soal})</b>:<br><b>${bestMatch.title}</b>${bestMatch.detail}`;
+    }
+
+    return "Hmm, Ibu belum nemu kata kunci itu di rangkuman. Coba sebutkan topik spesifik seperti <b>passive voice, sangkuriang, monohibrid, spermatogenesis</b>, atau ketik <b>inggris 21</b> ya Nak!";
+  }
+</script>
+</body>
+</html>
