@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal ASAS Bahasa Inggris Kelas 9</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: #f1f5f9; color: #1e293b; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #1d4ed8, #2563eb, #3b82f6); color: #fff; padding: 24px 18px 32px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; box-shadow: 0 8px 20px rgba(37,99,235,0.22); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 820px; margin: 0 auto 18px; flex-wrap: wrap; }
+  .btn-nav { border: none; padding: 9px 15px; border-radius: 99px; font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .btn-nav:active { transform: scale(0.94); }
+  .btn-glass { background: rgba(255,255,255,0.18); color: #fff; backdrop-filter: blur(6px); }
+  .btn-gold { background: #facc15; color: #1e293b; box-shadow: 0 4px 12px rgba(250,204,21,0.35); }
+  .hero-content { max-width: 820px; margin: 0 auto; }
+  .hero h1 { font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+  .hero p { font-size: 13.5px; opacity: 0.92; line-height: 1.5; }
+  .container { max-width: 820px; margin: -18px auto 40px; padding: 0 16px; }
+  .card { background: #fff; border-radius: 20px; padding: 22px 18px; box-shadow: 0 6px 24px rgba(15,23,42,0.06); margin-bottom: 18px; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .input-group { margin: 16px 0; }
+  .input-group label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+  .input-group input { width: 100%; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 15px; outline: none; transition: border-color 0.2s; }
+  .input-group input:focus { border-color: #2563eb; }
+  .btn-primary { width: 100%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 14px 20px; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(37,99,235,0.28); transition: transform 0.15s ease; }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; border: none; padding: 11px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease; }
+  .btn-secondary:active { transform: scale(0.96); }
+  .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .passage-box { background: #f8fafc; border-left: 4px solid #2563eb; padding: 14px 15px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; line-height: 1.65; color: #334155; }
+  .passage-title { font-weight: 800; color: #1e293b; margin-bottom: 6px; font-size: 14.5px; }
+  .question-text { font-size: 15.5px; font-weight: 700; color: #0f172a; line-height: 1.55; margin-bottom: 14px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { text-align: left; background: #fff; border: 2px solid #e2e8f0; padding: 13px 15px; border-radius: 13px; font-size: 14.5px; color: #1e293b; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.15s ease; line-height: 1.45; }
+  .option-btn:active { transform: scale(0.98); }
+  .option-btn.selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; color: #1d4ed8; }
+  .opt-letter { background: #f1f5f9; color: #475569; font-weight: 800; min-width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .option-btn.selected .opt-letter { background: #2563eb; color: #fff; }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13.5px; font-weight: 700; color: #475569; }
+  .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); transition: width 0.25s ease; }
+  .nav-buttons { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .nav-buttons button { flex: 1; }
+  .score-circle { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 10px auto 16px; box-shadow: 0 10px 25px rgba(37,99,235,0.3); }
+  .score-num { font-size: 36px; font-weight: 900; line-height: 1; }
+  .score-label { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; text-align: center; }
+  .stat-box { background: #f8fafc; padding: 10px 8px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  .stat-val { font-size: 16px; font-weight: 800; color: #1e293b; }
+  .stat-lbl { font-size: 11.5px; color: #64748b; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+  th { text-align: left; padding: 10px 8px; border-bottom: 2px solid #e2e8f0; color: #475569; font-weight: 700; }
+  td { padding: 11px 8px; border-bottom: 1px solid #f1f5f9; }
+  tr.rank-1 { background: #fef9c3; font-weight: 700; }
+  tr.rank-2 { background: #f1f5f9; font-weight: 600; }
+  tr.rank-3 { background: #ffedd5; font-weight: 600; }
+  .empty-state { text-align: center; padding: 28px 16px; background: #f8fafc; border-radius: 14px; border: 2px dashed #cbd5e1; color: #64748b; margin-top: 12px; }
+  .review-item { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 12px; background: #fff; }
+  .review-item.correct { border-left: 5px solid #22c55e; }
+  .review-item.wrong { border-left: 5px solid #ef4444; }
+  .hidden { display: none !important; }
+  .btn-reset-small { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="top-bar">
+    <a href="index.html" class="btn-nav btn-glass">&larr; Kembali ke Rangkuman</a>
+    <button onclick="showSection('leaderboard')" class="btn-nav btn-gold">&#127942; Papan Peringkat</button>
+  </div>
+  <div class="hero-content">
+    <h1>&#127468;&#127463; Latihan Soal ASAS Bahasa Inggris Kelas 9</h1>
+    <p>30 Soal Pilihan Ganda &bull; Bacaan Panjang Sesuai Kisi-Kisi &bull; Nilai Otomatis &amp; Papan Peringkat</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="sec-start" class="card">
+    <span class="badge">Kisi-Kisi Lengkap Kelas IX</span>
+    <h2 style="font-size:19px; margin-bottom:8px;">Siap Uji Kemampuan Bahasa Inggris?</h2>
+    <p style="font-size:14px; color:#475569; line-height:1.6;">
+      Kerjakan <strong>30 soal pilihan ganda</strong> mencakup <em>Descriptive Text, Have/Has, Possessive Adjectives, Passive Voice, Recount Text, Simple Past, Conjunctions,</em> dan <em>Narrative Text</em>. Nilai akhir dan catatan waktumu akan otomatis masuk ke Papan Peringkat!
+    </p>
+    <div class="input-group">
+      <label for="studentName">Masukkan Nama Lengkap &amp; Kelas Kamu:</label>
+      <input type="text" id="studentName" placeholder="Contoh: Noval - 9A" autocomplete="off">
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">&#128640; Mulai Kerjakan 30 Soal Sekarang</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="sec-quiz" class="card hidden">
+    <div class="quiz-header">
+      <span id="q-counter">Soal 1 / 30</span>
+      <span id="timer-display">&#9201; 00:00</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:3.33%"></div></div>
+    <span id="q-topic" class="badge">Descriptive Text</span>
+    <div id="q-passage" class="passage-box hidden"></div>
+    <div id="q-text" class="question-text"></div>
+    <div id="q-options" class="options"></div>
+    <div class="nav-buttons">
+      <button id="btn-prev" class="btn-secondary" onclick="prevQuestion()">&larr; Sebelumnya</button>
+      <button id="btn-next" class="btn-primary" onclick="nextQuestion()">Selanjutnya &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="sec-result" class="card hidden">
+    <h2 style="text-align:center; font-size:20px; margin-bottom:4px;">Hasil Latihan ASAS Kamu</h2>
+    <p id="res-student" style="text-align:center; font-size:14px; color:#475569; font-weight:600;"></p>
+    <div class="score-circle">
+      <div id="res-score" class="score-num">0</div>
+      <div class="score-label">NILAI AKHIR</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div id="res-correct" class="stat-val" style="color:#16a34a;">0/30</div><div class="stat-lbl">Benar</div></div>
+      <div class="stat-box"><div id="res-wrong" class="stat-val" style="color:#dc2626;">0/30</div><div class="stat-lbl">Salah</div></div>
+      <div class="stat-box"><div id="res-time" class="stat-val">00:00</div><div class="stat-lbl">Waktu</div></div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+      <button class="btn-primary" style="flex:1;" onclick="showSection('leaderboard')">&#127942; Lihat Papan Peringkat</button>
+      <button class="btn-secondary" style="flex:1;" onclick="restartQuiz()">&#128260; Ulangi Kuis</button>
+    </div>
+    <h3 style="font-size:16px; margin-bottom:10px; border-top:1px solid #e2e8f0; padding-top:16px;">&#128214; Pembahasan Jawaban</h3>
+    <div id="review-list"></div>
+  </div>
+
+  <!-- LEADERBOARD SCREEN -->
+  <div id="sec-leaderboard" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <h2 style="font-size:19px;">&#127942; Papan Peringkat (Leaderboard)</h2>
+      <button class="btn-reset-small" onclick="resetLeaderboard()">Reset Peringkat</button>
+    </div>
+    <p style="font-size:13px; color:#64748b; margin-top:4px;">Hanya menampilkan siswa yang telah menyelesaikan 30 soal, diurutkan dari nilai tertinggi dan waktu tercepat.</p>
+    <div id="leaderboard-content"></div>
+    <button class="btn-primary" style="margin-top:18px;" onclick="showSection('start')">&larr; Kembali ke Halaman Awal Soal</button>
+  </div>
+</div>
+
+<script>
+const passages = {
+  dolphins: {
+    title: "Reading Text 1: Dolphins",
+    text: "Dolphins are highly intelligent marine mammals that belong to the family Delphinidae. Unlike fish, dolphins breathe air through a blowhole located on top of their heads and must surface regularly to inhale oxygen. They possess sleek, streamlined bodies that allow them to swim effortlessly at speeds of up to 30 kilometers per hour. Dolphins communicate with one another using a complex system of clicks, whistles, and body movements. Furthermore, they rely on echolocation—emitting sound waves that bounce off underwater objects—to navigate murky waters and hunt schools of fish or squid."
+  },
+  loris: {
+    title: "Reading Text 2: Javan Slow Loris",
+    text: "The Javan slow loris (Nycticebus javanicus) is a nocturnal primate native to the western and central forests of Java, Indonesia. It has large, forward-facing eyes surrounded by dark rings that help it see clearly in the dark, along with a distinctive dark stripe running down its back. Moving deliberately and silently through tree branches, the slow loris feeds mainly on tree gum, nectar, fruits, and insects. Remarkably, it is one of the very few venomous mammals in the world; it produces a toxin from a gland on its inner arm and mixes it with saliva as a defense against predators. Today, the species is critically endangered due to deforestation and illegal wildlife trade."
+  },
+  dragonflies: {
+    title: "Reading Text 3: Dragonflies",
+    text: "Dragonflies are agile flying insects easily recognized by their elongated bodies, two pairs of transparent wings, and enormous multifaceted compound eyes. Their specialized eyes contain thousands of lenses, granting them nearly 360-degree vision to detect prey and predators from almost any direction. Unlike most insects, dragonflies can move each of their four wings independently, enabling them to hover in mid-air, fly backward, and execute sudden sharp turns. Dragonflies spend most of their lives underwater as nymphs before undergoing incomplete metamorphosis into adults, playing a vital ecological role by consuming large numbers of mosquitoes."
+  },
+  yogya: {
+    title: "Reading Text 4: A Memorable Trip to Yogyakarta",
+    text: "Last semester holiday, my family and I spent four unforgettable days in Yogyakarta. On the first morning, we arrived at Tugu Station early and immediately headed to Prambanan Temple. The towering stone carvings were breathtaking under the morning sun. In the afternoon, we strolled along Malioboro Street, where my mother bought traditional batik clothes while I tasted warm gudeg for the first time. On the second day, we woke up at 3 a.m. to catch the sunrise at Punthuk Setumbu hill overlooking Borobudur Temple. Although the climb was exhausting, seeing the golden mist slowly lift above the ancient stupas made every step worthwhile."
+  },
+  camping: {
+    title: "Reading Text 5: School Camping at Mount Papandayan",
+    text: "Two weeks ago, all ninth-grade students joined a two-day camping trip at Mount Papandayan campsite. As soon as our buses reached the basecamp, our scout leader divided us into groups to pitch the tents before rain started falling. Fortunately, we finished setting up all tents just before a light drizzle began. By evening, everyone gathered around a crackling bonfire to roast corn and perform acoustic songs. At night, the mountain air turned freezing cold, dropping to 10 degrees Celsius, so we wore thick jackets inside our sleeping bags. The next morning, we hiked to the crater and took group photos before returning home tired yet happy."
+  },
+  wolf: {
+    title: "Reading Text 6: The Wolf and the Goat",
+    text: "One sunny afternoon, a hungry wolf spotted a young goat grazing peacefully near the edge of a steep rocky cliff. Because the cliff was too high and dangerous for the wolf to climb, he decided to trick the goat into coming down. 'Dear friend,' the wolf called out sweetly, 'the grass up there is dry and sparse. Come down to this lush green meadow where the clover is fresh and tender!' The clever goat looked down, recognized the wolf's sharp fangs beneath his friendly smile, and replied, 'Thank you for your concern, Mr. Wolf, but you are not inviting me to eat grass—you are inviting me to be your dinner!' With that, the goat trotted safely away."
+  },
+  sangkuriang: {
+    title: "Reading Text 7: The Legend of Tangkuban Perahu",
+    text: "Long ago in West Java, lived a young hunter named Sangkuriang who unwittingly fell in love with Dayang Sumbi, not knowing she was his own mother. When Dayang Sumbi noticed a familiar scar on Sangkuriang's head, she realized the truth and tried to prevent the wedding by setting an impossible condition: Sangkuriang had to dam the Citarum River and build a giant boat in a single night before dawn. Aided by forest spirits, Sangkuriang nearly completed the task. Desperate, Dayang Sumbi prayed and waved a white silk cloth, creating a false glow of sunrise in the east. Believing he had failed, Sangkuriang angrily kicked the unfinished boat upside down, which transformed into Mount Tangkuban Perahu."
+  }
+};
+
+const questions = [
+  { topic: "Descriptive Text", passage: "dolphins", q: "What is the main idea of the passage about dolphins?", opts: ["Dolphins are dangerous predators that attack fish using sharp teeth.", "Dolphins are intelligent marine mammals with unique breathing, swimming, and communication abilities.", "Dolphins are a type of fast-swimming fish that live in murky rivers.", "Dolphins use their blowholes to produce loud whistles underwater."], ans: 1, exp: "Teks menjelaskan kecerdasan lumba-lumba sebagai mamalia laut serta cara bernapas, berenang cepat, berkomunikasi, dan ekolokasi." },
+  { topic: "Descriptive Text", passage: "dolphins", q: "How do dolphins locate food and navigate through dark or murky water?", opts: ["By using their keen sense of smell", "By relying on bright bioluminescent light on their heads", "By emitting sound waves that bounce off objects (echolocation)", "By following larger whales through the ocean"], ans: 2, exp: "Pada kalimat terakhir disebutkan lumba-lumba mengandalkan 'echolocation—emitting sound waves that bounce off underwater objects'." },
+  { topic: "Descriptive Text", passage: "dolphins", q: "'They possess sleek, streamlined bodies that allow them to swim effortlessly...' The word 'effortlessly' is closest in meaning to...", opts: ["With great difficulty", "Without much struggle or easily", "Very slowly", "Loudly and aggressively"], ans: 1, exp: "'Effortlessly' berarti tanpa banyak kesulitan atau dengan mudah." },
+  { topic: "Descriptive Text", passage: "loris", q: "What makes the Javan slow loris unusual compared to almost all other mammals?", opts: ["It can fly silently from tree to tree at night.", "It produces a toxic venom from a gland on its inner arm.", "It lives entirely underwater during the dry season.", "It feeds exclusively on large jungle mammals."], ans: 1, exp: "Teks menyatakan: 'it is one of the very few venomous mammals in the world; it produces a toxin from a gland on its inner arm'." },
+  { topic: "Descriptive Text", passage: "loris", q: "According to the text, why is the Javan slow loris currently critically endangered?", opts: ["Because of extreme cold weather in Java", "Because of forest destruction and illegal wildlife trade", "Because it cannot find any insects to eat", "Because its venom harms its own population"], ans: 1, exp: "Kalimat terakhir menjelaskan penyebabnya adalah 'deforestation and illegal wildlife trade'." },
+  { topic: "Descriptive Text", passage: "loris", q: "'...help it see clearly in the dark, along with a distinctive dark stripe running down its back.' What does the word 'it' refer to?", opts: ["The dark ring", "The forest of Java", "The Javan slow loris", "The tree branch"], ans: 2, exp: "Kata ganti 'it' merujuk pada subjek utama kalimat sebelumnya yaitu 'The Javan slow loris'." },
+  { topic: "Descriptive Text", passage: "dragonflies", q: "Why are dragonflies capable of hovering in place and flying backward?", opts: ["Because they have lightweight hollow bones like birds", "Because they can move each of their four wings independently", "Because they use strong wind currents to glide", "Because their compound eyes control wind direction"], ans: 1, exp: "Teks menyebutkan 'dragonflies can move each of their four wings independently, enabling them to hover in mid-air, fly backward...'." },
+  { topic: "Descriptive Text", passage: "dragonflies", q: "How do adult dragonflies benefit the environment and humans?", opts: ["They pollinate nocturnal forest flowers", "They eat large quantities of mosquitoes", "They clean polluted river water as adults", "They protect crops from wild birds"], ans: 1, exp: "Kalimat terakhir menjelaskan peran ekologisnya: 'consuming large numbers of mosquitoes'." },
+  { topic: "Simple Present (have/has)", q: "Every Javan slow loris _____ large round eyes, whereas most nocturnal birds _____ sharp curved beaks.", opts: ["have / has", "has / have", "having / have", "has / has"], ans: 1, exp: "'Every Javan slow loris' adalah subjek tunggal (memakai 'has'), sedangkan 'most nocturnal birds' adalah subjek jamak (memakai 'have')." },
+  { topic: "Simple Present (have/has)", q: "Neither my brother nor I _____ seen a real Komodo dragon in its natural habitat yet, but our uncle _____ visited Rinca Island twice.", opts: ["has / have", "have / has", "have / have", "has / has"], ans: 1, exp: "Pada pola 'Neither... nor...', kata kerja mengikuti subjek terdekat ('I' memakai 'have'), sedangkan 'our uncle' tunggal (memakai 'has')." },
+  { topic: "Possessive Adjectives", q: "The female dragonfly lays _____ eggs near calm freshwater ponds so the nymphs can survive after hatching.", opts: ["his", "their", "its", "our"], ans: 2, exp: "Kata ganti kepemilikan untuk hewan tunggal ('The female dragonfly') adalah 'its'." },
+  { topic: "Possessive Adjectives", q: "Rina and I are preparing _____ presentation slides about endangered Indonesian animals for tomorrow's English class.", opts: ["my", "their", "your", "our"], ans: 3, exp: "Subjek 'Rina and I' setara dengan 'We', sehingga possessive adjective yang tepat adalah 'our'." },
+  { topic: "Possessive Adjectives", q: "Mr. Hendra always reminds _____ students to bring dictionaries before the English examination begins.", opts: ["his", "her", "its", "their"], ans: 0, exp: "'Mr. Hendra' adalah laki-laki tunggal, maka kata ganti kepemilikannya adalah 'his'." },
+  { topic: "Passive Voice", q: "Change into passive voice: 'Illegal hunters capture thousands of exotic birds in the forest every year.'", opts: ["Thousands of exotic birds are captured by illegal hunters in the forest every year.", "Thousands of exotic birds were captured by illegal hunters in the forest every year.", "Thousands of exotic birds is captured by illegal hunters in the forest every year.", "Illegal hunters are captured by thousands of exotic birds every year."], ans: 0, exp: "Kalimat aktif berbentuk Simple Present ('capture') dengan objek jamak ('Thousands of exotic birds'), maka bentuk pasifnya menggunakan 'are + Verb 3 (captured)'." },
+  { topic: "Passive Voice", q: "Borobudur Temple _____ by millions of domestic and international tourists every year as a UNESCO World Heritage site.", opts: ["visits", "is visited", "are visited", "visited"], ans: 1, exp: "'Borobudur Temple' adalah subjek tunggal dalam fakta rutin (Simple Present Passive), sehingga menggunakan 'is + Verb 3 (visited)'." },
+  { topic: "Passive Voice", q: "Which of the following sentences is grammatically CORRECT in the Simple Present Passive form?", opts: ["English speaks in many countries around the world.", "English is spoken in many countries around the world.", "English are spoken in many countries around the world.", "English was speak in many countries around the world."], ans: 1, exp: "Bentuk pasif Simple Present yang benar untuk subjek tunggal 'English' adalah 'is + Verb 3 (spoken)'." },
+  { topic: "Recount Text", passage: "yogya", q: "What did the writer and family do on the second day of their vacation in Yogyakarta?", opts: ["They arrived at Tugu Station and visited Prambanan Temple.", "They bought batik clothes and ate gudeg at Malioboro.", "They climbed Punthuk Setumbu hill early to watch the sunrise.", "They returned home by train in the morning."], ans: 2, exp: "Teks menyebutkan: 'On the second day, we woke up at 3 a.m. to catch the sunrise at Punthuk Setumbu hill'." },
+  { topic: "Recount Text", passage: "yogya", q: "'Although the climb was exhausting, seeing the golden mist slowly lift... made every step worthwhile.' What does this sentence imply?", opts: ["The writer regretted waking up at 3 a.m. because it was too tiring.", "The stunning sunrise view completely paid off the tiredness of climbing.", "The fog blocked the entire view of Borobudur Temple.", "The writer could not reach the top of Punthuk Setumbu."], ans: 1, exp: "'Made every step worthwhile' bermakna pemandangan indah tersebut sepadan dan terbayar lunas meski pendakiannya melelahkan." },
+  { topic: "Recount Text", passage: "camping", q: "Why did the students wear thick jackets inside their sleeping bags at night?", opts: ["Because rain leaked into all of their tents", "Because the night temperature dropped to 10 degrees Celsius", "Because they were afraid of wild animals near the bonfire", "Because they had to hike to the crater at midnight"], ans: 1, exp: "Teks menyatakan: 'At night, the mountain air turned freezing cold, dropping to 10 degrees Celsius, so we wore thick jackets inside our sleeping bags.'" },
+  { topic: "Recount Text", passage: "camping", q: "What is the communicative purpose of the text about Mount Papandayan?", opts: ["To persuade students to buy expensive camping gear", "To describe the geological history of Mount Papandayan", "To retell the writer's past school camping experience chronologically", "To explain how to build a campfire in the rain"], ans: 2, exp: "Teks ini adalah Recount Text yang bertujuan menceritakan kembali pengalaman masa lampau secara berurutan." },
+  { topic: "Simple Past Tense", q: "Yesterday afternoon, my classmates and I _____ to the city library and _____ several reference books for our science project.", opts: ["go / borrow", "went / borrowed", "gone / borrowing", "went / borrow"], ans: 1, exp: "Keterangan waktu 'Yesterday afternoon' menandakan Simple Past Tense, sehingga memakai Verb 2: 'went' (irregular) dan 'borrowed' (regular)." },
+  { topic: "Simple Past Tense", q: "Dina _____ attend the scout meeting last Friday because she _____ a high fever.", opts: ["didn't / had", "doesn't / has", "didn't / have", "wasn't / had"], ans: 0, exp: "Kalimat negatif Simple Past menggunakan 'didn't + Verb 1 (attend)', dan klausa sebabnya memakai Verb 2 ('had')." },
+  { topic: "Conjunctions", q: "We quickly packed our camping equipment _____ the heavy storm hit the mountain valley.", opts: ["before", "because of", "during", "however"], ans: 0, exp: "Konjungsi waktu 'before' menghubungkan dua klausa kejadian secara berurutan (mengemasi barang sebelum badai datang)." },
+  { topic: "Conjunctions", q: "_____ the tour guide was explaining the history of the ancient temple, the students were taking notes carefully.", opts: ["Before", "While", "After", "Until"], ans: 1, exp: "'While' digunakan untuk dua aktivitas yang sedang berlangsung bersamaan di waktu lampau (Past Continuous)." },
+  { topic: "Narrative Text", passage: "wolf", q: "Why did the wolf ask the goat to come down from the rocky cliff?", opts: ["He genuinely wanted to share fresh clover with the goat.", "He wanted to warn the goat about falling off the cliff.", "He could not climb the steep cliff and wanted to eat the goat.", "He needed the goat's help to find his way out of the forest."], ans: 2, exp: "Tebing terlalu tinggi untuk dipanjat serigala, sehingga ia membujuk kambing turun agar bisa dimangsa." },
+  { topic: "Narrative Text", passage: "wolf", q: "What moral lesson can we learn from 'The Wolf and the Goat'?", opts: ["Always trust strangers who speak politely and offer gifts.", "Do not be easily fooled by sweet words from someone with bad intentions.", "Sharing food with enemies will turn them into loyal friends.", "Climbing steep cliffs is the safest way to find fresh grass."], ans: 1, exp: "Pesan moral fabel ini adalah jangan mudah tertipu rayuan manis dari pihak yang berniat jahat." },
+  { topic: "Narrative Text", passage: "sangkuriang", q: "How did Dayang Sumbi prevent Sangkuriang from finishing the boat before dawn?", opts: ["She destroyed the dam using magic stones.", "She asked the forest spirits to stop helping Sangkuriang.", "She waved a white silk cloth to create a false light of sunrise.", "She hid Sangkuriang's axe inside the forest."], ans: 2, exp: "Teks menyebutkan: 'Dayang Sumbi prayed and waved a white silk cloth, creating a false glow of sunrise in the east.'" },
+  { topic: "Narrative Text", passage: "sangkuriang", q: "'...who unwittingly fell in love with Dayang Sumbi, not knowing she was his own mother.' The word 'unwittingly' means...", opts: ["Deliberately and carefully", "Without realizing or unintentionally", "Happily and proudly", "Secretly and selfishly"], ans: 1, exp: "'Unwittingly' berarti tanpa menyadari atau secara tidak sengaja." },
+  { topic: "Narrative Text", q: "Which of the following is the correct generic structure of a Narrative Text?", opts: ["General Classification &rarr; Description", "Orientation &rarr; Events &rarr; Re-orientation", "Orientation &rarr; Complication &rarr; Resolution", "Goal &rarr; Materials &rarr; Steps"], ans: 2, exp: "Struktur umum Narrative Text adalah Orientation (pengenalan), Complication (munculnya masalah/konflik), dan Resolution (penyelesaian)." },
+  { topic: "Narrative Text", q: "In 'The Four Little Rabbits', why did the fourth rabbit escape from the hunter's trap while his three brothers got caught?", opts: ["He ran faster than the hunter's dogs.", "He obeyed their mother's advice to stay alert and avoid suspicious carrots.", "He dug a deep tunnel under the hunter's cabin.", "He disguised himself as a wild squirrel."], ans: 1, exp: "Sesuai kisi-kisi cerita 'The Four Little Rabbits', kelinci keempat selamat karena mematuhi nasihat ibunya untuk waspada dan tidak serakah." }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timerInterval = null;
+let secondsElapsed = 0;
+let currentStudent = "";
+
+function showSection(sec) {
+  ['start', 'quiz', 'result', 'leaderboard'].forEach(id => {
+    document.getElementById('sec-' + id).classList.add('hidden');
+  });
+  document.getElementById('sec-' + sec).classList.remove('hidden');
+  if (sec === 'leaderboard') renderLeaderboard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startQuiz() {
+  const nameInput = document.getElementById('studentName').value.trim();
+  if (!nameInput) {
+    alert("Masukkan dulu nama lengkap dan kelas kamu sebelum mulai ya!");
+    document.getElementById('studentName').focus();
+    return;
+  }
+  currentStudent = nameInput;
+  currentIdx = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  secondsElapsed = 0;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secondsElapsed++;
+    document.getElementById('timer-display').innerHTML = "&#9201; " + formatTime(secondsElapsed);
+  }, 1000);
+  showSection('quiz');
+  renderQuestion();
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return m + ":" + s;
+}
+
+function renderQuestion() {
+  const qObj = questions[currentIdx];
+  document.getElementById('q-counter').textContent = `Soal ${currentIdx + 1} / ${questions.length}`;
+  document.getElementById('progress-fill').style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+  document.getElementById('q-topic').textContent = qObj.topic;
+
+  const pBox = document.getElementById('q-passage');
+  if (qObj.passage && passages[qObj.passage]) {
+    pBox.classList.remove('hidden');
+    pBox.innerHTML = `<div class="passage-title">${passages[qObj.passage].title}</div><div>${passages[qObj.passage].text}</div>`;
+  } else {
+    pBox.classList.add('hidden');
+    pBox.innerHTML = "";
+  }
+
+  document.getElementById('q-text').innerHTML = `${currentIdx + 1}. ${qObj.q}`;
+  const optContainer = document.getElementById('q-options');
+  optContainer.innerHTML = "";
+  const letters = ['A', 'B', 'C', 'D'];
+  qObj.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (userAnswers[currentIdx] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      userAnswers[currentIdx] = i;
+      renderQuestion();
+    };
+    optContainer.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').disabled = currentIdx === 0;
+  document.getElementById('btn-prev').style.opacity = currentIdx === 0 ? '0.5' : '1';
+  const nextBtn = document.getElementById('btn-next');
+  if (currentIdx === questions.length - 1) {
+    nextBtn.innerHTML = "&#9989; Selesai &amp; Lihat Nilai";
+  } else {
+    nextBtn.innerHTML = "Selanjutnya &rarr;";
+  }
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    const unanswered = userAnswers.filter(a => a === null).length;
+    if (unanswered > 0) {
+      if (!confirm(`Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengumpulkan sekarang?`)) return;
+    }
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  let correctCount = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] === q.ans) correctCount++;
+  });
+  const score = Math.round((correctCount / questions.length) * 100);
+  const timeStr = formatTime(secondsElapsed);
+
+  saveToLeaderboard({
+    name: currentStudent,
+    score: score,
+    correct: correctCount,
+    total: questions.length,
+    seconds: secondsElapsed,
+    timeStr: timeStr
+  });
+
+  document.getElementById('res-student').textContent = `Peserta: ${currentStudent}`;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-correct').textContent = `${correctCount}/${questions.length}`;
+  document.getElementById('res-wrong').textContent = `${questions.length - correctCount}/${questions.length}`;
+  document.getElementById('res-time').textContent = timeStr;
+
+  const revList = document.getElementById('review-list');
+  revList.innerHTML = "";
+  const letters = ['A', 'B', 'C', 'D'];
+  questions.forEach((q, idx) => {
+    const isCorrect = userAnswers[idx] === q.ans;
+    const userAnsText = userAnswers[idx] !== null ? `${letters[userAnswers[idx]]}. ${q.opts[userAnswers[idx]]}` : "Tidak dijawab";
+    const rightAnsText = `${letters[q.ans]}. ${q.opts[q.ans]}`;
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+    div.innerHTML = `
+      <div style="font-weight:700; font-size:14px; margin-bottom:6px;">${idx + 1}. ${q.q}</div>
+      <div style="font-size:13px; color:${isCorrect ? '#16a34a' : '#dc2626'}; margin-bottom:4px;">
+        <strong>Jawabanmu:</strong> ${userAnsText} ${isCorrect ? '&#10004;' : '&#10008;'}
+      </div>
+      ${!isCorrect ? `<div style="font-size:13px; color:#16a34a; margin-bottom:4px;"><strong>Jawaban Benar:</strong> ${rightAnsText}</div>` : ''}
+      <div style="font-size:12.5px; color:#475569; background:#f8fafc; padding:8px 10px; border-radius:8px; margin-top:6px;">
+        <strong>Pembahasan:</strong> ${q.exp}
+      </div>
+    `;
+    revList.appendChild(div);
+  });
+
+  showSection('result');
+}
+
+function getLeaderboard() {
+  try {
+    const raw = localStorage.getItem('asas_inggris_9_leaderboard_clean');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveToLeaderboard(entry) {
+  const list = getLeaderboard();
+  list.push(entry);
+  list.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.seconds - b.seconds;
+  });
+  localStorage.setItem('asas_inggris_9_leaderboard_clean', JSON.stringify(list));
+}
+
+function renderLeaderboard() {
+  const list = getLeaderboard();
+  const container = document.getElementById('leaderboard-content');
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:32px; margin-bottom:6px;">&#128203;</div>
+        <div style="font-weight:700; color:#334155; margin-bottom:4px;">Belum Ada Data Peringkat</div>
+        <div style="font-size:13px;">Papan peringkat masih kosong. Kerjakan 30 soal terlebih dahulu agar namamu muncul di sini!</div>
+      </div>
+    `;
+    return;
+  }
+
+  let rows = "";
+  list.forEach((item, i) => {
+    const rankClass = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+    const medal = i === 0 ? '&#129351; 1' : (i === 1 ? '&#129352; 2' : (i === 2 ? '&#129353; 3' : (i + 1)));
+    rows += `
+      <tr class="${rankClass}">
+        <td>${medal}</td>
+        <td>${escapeHtml(item.name)}</td>
+        <td>${item.score}</td>
+        <td>${item.correct}/${item.total}</td>
+        <td>${item.timeStr}</td>
+      </tr>
+    `;
+  });
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Nama Siswa</th>
+          <th>Nilai</th>
+          <th>Benar</th>
+          <th>Waktu</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function resetLeaderboard() {
+  if (confirm("Hapus semua data papan peringkat di perangkat ini?")) {
+    localStorage.removeItem('asas_inggris_9_leaderboard_clean');
+    renderLeaderboard();
+  }
+}
+
+function restartQuiz() {
+  showSection('start');
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>
